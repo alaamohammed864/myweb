@@ -814,7 +814,8 @@
         let currentPage = 'home';
         let currentCourse = null;
         let completedLessons = new Set();
-        let userProgress = JSON.parse(localStorage.getItem('basraTrainingProgress') || '{}');
+        let userProgress = {};
+        try { userProgress = JSON.parse(localStorage.getItem('basraTrainingProgress') || '{}') || {}; } catch (e) { userProgress = {}; }
 
         // Navigation
         function initNavigation() {
