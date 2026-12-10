@@ -170,11 +170,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     html[dir="rtl"] button {
       font-family: 'Cairo', 'Space Grotesk', sans-serif !important;
     }
+    /* Full-screen project viewer */
+    #projectViewer iframe { background: #fff; }
+    body.viewer-open { overflow: hidden; }
   </style>
 </head>
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-electric-cyan selection:text-dark-on-primary">
 
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col">
 
     <!-- Top Navigation Header -->
     <header class="sticky top-0 z-40 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/95 dark:bg-dark-surface/95">
@@ -188,8 +191,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <rect x="8" y="21" width="12" height="4" fill="#F59E0B"></rect>
           </svg>
           <div class="flex flex-col">
-            <span data-i18n="brandName" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">Alaa Mohammed</span>
-            <span data-i18n="brandSub" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Engineering Portfolio</span>
+            <span data-i18n="brandName" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">Alaa Mohammed</span>
+            <span data-i18n="brandSub" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Engineering Portfolio</span>
           </div>
         </a>
 
@@ -197,40 +200,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
           <a href="#home" data-nav="home" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-secondary-container dark:bg-dark-secondary-container border border-electric-cyan text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">home</span>
-            <span data-i18n="navHome" data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+            <span data-i18n="navHome" class="font-label text-label-md">Home</span>
           </a>
           <a href="#projects" data-nav="projects" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
-            <span data-i18n="navProjects" data-design-text-token="label-md" class="font-label text-label-md">Projects</span>
+            <span data-i18n="navProjects" class="font-label text-label-md">Projects</span>
           </a>
-          <a href="#projects" data-nav="engineering" onclick="filterByCategory(&#39;engineering&#39;)" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+          <a href="#projects" data-nav="engineering" onclick="filterByCategory('engineering')" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
-            <span data-i18n="navEngineering" data-design-text-token="label-md" class="font-label text-label-md">Engineering</span>
+            <span data-i18n="navEngineering" class="font-label text-label-md">Engineering</span>
           </a>
-          <a href="#projects" data-nav="digital" onclick="filterByCategory(&#39;digital&#39;)" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+          <a href="#projects" data-nav="digital" onclick="filterByCategory('digital')" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">desktop_windows</span>
-            <span data-i18n="navDigital" data-design-text-token="label-md" class="font-label text-label-md">Digital Systems</span>
+            <span data-i18n="navDigital" class="font-label text-label-md">Digital Systems</span>
           </a>
           <button type="button" onclick="openAboutModal()" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-            <span data-i18n="navAbout" data-design-text-token="label-md" class="font-label text-label-md">About</span>
+            <span data-i18n="navAbout" class="font-label text-label-md">About</span>
           </button>
           <a href="#contact" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
-            <span data-i18n="navContact" data-design-text-token="label-md" class="font-label text-label-md">Contact</span>
+            <span data-i18n="navContact" class="font-label text-label-md">Contact</span>
           </a>
         </nav>
 
         <!-- Utility Controls: AR | EN + Theme Toggle -->
         <div class="flex items-center gap-gutter-sm shrink-0">
-          <!-- COMPONENT: chip-action -->
-          <button id="langToggleBtn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="toggleLanguage()" aria-label="Switch language between Arabic and English" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+          <button id="langToggleBtn" type="button" onclick="toggleLanguage()" aria-label="Switch language between Arabic and English" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">language</span>
-            <span id="langLabel" data-design-text-token="label-md" class="font-label text-label-md">AR | EN</span>
+            <span id="langLabel" class="font-label text-label-md">AR | EN</span>
           </button>
 
-          <!-- COMPONENT: button-icon -->
-          <button id="themeToggleBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+          <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
             <span id="themeIcon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
           </button>
         </div>
@@ -243,7 +244,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Hero Section -->
       <section id="home" class="relative overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-dark-background">
-        <!-- Hero Background Media -->
         <div class="absolute inset-0">
           <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTGKn3kRRjoQuawJIg-ffVsziQWgu-mSBs3Y8Lt2yGe7qEoiGs5rAQ0F5Q3sgfJ0Odg7KhrEhVe-yyJMuklVQxst0-YiOTX8fq6SOec6PuUq7446AVk8nr_xxrDNpEOKFNOsymBS9MTS0dIALSeuzvOJdwaWdM8ZkJ-FXL3Oa7QeQ8kTXM-Zk-zsyN4sx4mFY24uUH24J1FBVK4IpDwdL2phA2-IIxuVRrY5E7nLhn4yjH91B0wSKqtzCPlt_zhQ" alt="Industrial petrochemical plant and engineering blueprint visualization" class="w-full h-full object-cover object-center opacity-90">
           <div class="absolute inset-0 bg-gradient-to-r from-dark-background via-dark-background/85 to-dark-background/30"></div>
@@ -251,54 +251,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="relative max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
-          <!-- Left Hero Copy -->
           <div class="lg:col-span-7 flex flex-col gap-gutter-md">
             <div class="flex items-center gap-gutter-sm">
               <span class="text-amber-gold font-mono text-mono-sm" aria-hidden="true">///</span>
-              <span data-i18n="heroEyebrow" data-design-text-token="label-md" class="font-label text-label-md text-dark-primary tracking-wider">INNOVATION · ENGINEERING · EXCELLENCE</span>
+              <span data-i18n="heroEyebrow" class="font-label text-label-md text-dark-primary tracking-wider">INNOVATION · ENGINEERING · EXCELLENCE</span>
             </div>
 
-            <!-- COMPONENT: typography-display -->
-            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
               <span data-i18n="heroFirst">ALAA</span>
               <span data-i18n="heroLast" class="text-amber-gold">MOHAMMED</span>
             </h1>
 
-            <p data-i18n="heroRole" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tracking-wide">
+            <p data-i18n="heroRole" class="font-title text-title-md text-dark-on-surface tracking-wide">
               MATERIALS ENGINEER · DIGITAL SYSTEMS DEVELOPER
             </p>
 
-            <!-- COMPONENT: typography-body -->
-            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" data-i18n="heroTagline" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+            <p data-i18n="heroTagline" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
               Engineering Systems, Industrial Intelligence and Interactive Software
             </p>
 
             <div class="flex items-center gap-gutter-xs text-dark-on-surface-variant">
               <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">location_on</span>
-              <span data-i18n="heroLocation" data-design-text-token="body-md" class="font-body text-body-md">Basra, Iraq</span>
+              <span data-i18n="heroLocation" class="font-body text-body-md">Basra, Iraq</span>
             </div>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-              <!-- COMPONENT: button-with-icon -->
-              <a href="#projects" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container border border-amber-gold font-label hover:bg-amber-gold transition-colors duration-state-change ease-state-change">
+              <a href="#projects" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container border border-amber-gold font-label hover:bg-amber-gold transition-colors duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
-                <span data-i18n="ctaExplore" data-design-text-token="label-lg" class="font-label text-label-lg">Explore My Projects</span>
+                <span data-i18n="ctaExplore" class="font-label text-label-lg">Explore My Projects</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </a>
 
-              <!-- COMPONENT: button-secondary -->
-              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openAboutModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline font-label hover:border-electric-cyan hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+              <button type="button" onclick="openAboutModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline font-label hover:border-electric-cyan hover:text-dark-primary transition-colors duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-                <span data-i18n="ctaAbout" data-design-text-token="label-lg" class="font-label text-label-lg">About Me</span>
+                <span data-i18n="ctaAbout" class="font-label text-label-lg">About Me</span>
               </button>
             </div>
           </div>
 
-          <!-- Right Hero Callout -->
           <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-start self-start pt-gutter-md">
             <div class="px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-lowest/75 border border-dark-outline-variant">
-              <p data-i18n="heroMotto" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface italic">
-                Build Smart... Engineer Better... <span class="text-amber-gold not-italic font-mono">///</span>
+              <p class="font-title text-title-md text-dark-on-surface italic">
+                <span data-i18n="heroMotto">Build Smart... Engineer Better...</span> <span class="text-amber-gold not-italic font-mono">///</span>
               </p>
             </div>
           </div>
@@ -314,8 +308,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">settings</span>
             </div>
             <div>
-              <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">8+</div>
-              <div data-i18n="statProjects" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Major Projects</div>
+              <div class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">8+</div>
+              <div data-i18n="statProjects" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Major Projects</div>
             </div>
           </div>
 
@@ -324,8 +318,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">code</span>
             </div>
             <div>
-              <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">15+</div>
-              <div data-i18n="statApps" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Web Applications</div>
+              <div class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">15+</div>
+              <div data-i18n="statApps" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Web Applications</div>
             </div>
           </div>
 
@@ -334,7 +328,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">view_in_ar</span>
             </div>
             <div>
-              <div data-i18n="statModels" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">3D Models &amp; Simulations</div>
+              <div data-i18n="statModels" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">3D Models &amp; Simulations</div>
             </div>
           </div>
 
@@ -343,118 +337,112 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-lg text-amber-gold" aria-hidden="true">emoji_events</span>
             </div>
             <div>
-              <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">100%</div>
-              <div data-i18n="statCommit" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Commitment</div>
+              <div class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">100%</div>
+              <div data-i18n="statCommit" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Commitment</div>
             </div>
           </div>
 
           <div class="col-span-2 md:col-span-1 flex items-center md:justify-end gap-gutter-xs">
             <span class="text-amber-gold font-mono text-mono-sm" aria-hidden="true">///</span>
-            <span data-i18n="statTagline" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant italic">Turning Ideas into Intelligent Solutions</span>
+            <span data-i18n="statTagline" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant italic">Turning Ideas into Intelligent Solutions</span>
           </div>
 
         </div>
       </section>
 
-      <!-- Workspace Grid: Project Archive (9 cols) + Technical Index Sidebar (3 cols) -->
+      <!-- Workspace Grid -->
       <section id="projects" class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
-          <!-- Left 9 Columns: Project Archive -->
           <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
 
-            <!-- Archive Header & Filters -->
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-sm">
                 <div class="w-10 h-10 rounded-DEFAULT bg-amber-gold/15 border border-amber-gold/40 flex items-center justify-center shrink-0">
                   <span class="material-symbols-outlined text-headline-md text-amber-gold" aria-hidden="true">folder</span>
                 </div>
                 <div>
-                  <h2 data-i18n="archiveTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">PROJECT ARCHIVE</h2>
-                  <p data-i18n="archiveSub" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">A collection of innovative engineering and digital solutions</p>
+                  <h2 data-i18n="archiveTitle" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">PROJECT ARCHIVE</h2>
+                  <p data-i18n="archiveSub" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">A collection of innovative engineering and digital solutions</p>
                 </div>
               </div>
 
               <!-- Filter Chips -->
               <div role="group" aria-label="Filter projects by category" class="flex flex-wrap items-center gap-gutter-xs">
-                <button type="button" data-filter="all" aria-pressed="true" onclick="filterByCategory(&#39;all&#39;)" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-secondary-container dark:bg-dark-secondary-container border border-electric-cyan text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+                <button type="button" data-filter="all" aria-pressed="true" onclick="filterByCategory('all')" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-secondary-container dark:bg-dark-secondary-container border border-electric-cyan text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">grid_view</span>
-                  <span data-i18n="filterAll" data-design-text-token="label-md" class="font-label text-label-md">ALL</span>
+                  <span data-i18n="filterAll" class="font-label text-label-md">ALL</span>
                 </button>
-                <button type="button" data-filter="engineering" aria-pressed="false" onclick="filterByCategory(&#39;engineering&#39;)" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+                <button type="button" data-filter="engineering" aria-pressed="false" onclick="filterByCategory('engineering')" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">settings</span>
-                  <span data-i18n="filterEng" data-design-text-token="label-md" class="font-label text-label-md">ENGINEERING</span>
+                  <span data-i18n="filterEng" class="font-label text-label-md">ENGINEERING</span>
                 </button>
-                <button type="button" data-filter="cad" aria-pressed="false" onclick="filterByCategory(&#39;cad&#39;)" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+                <button type="button" data-filter="cad" aria-pressed="false" onclick="filterByCategory('cad')" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">precision_manufacturing</span>
-                  <span data-i18n="filterCad" data-design-text-token="label-md" class="font-label text-label-md">CAD-CAM</span>
+                  <span data-i18n="filterCad" class="font-label text-label-md">CAD-CAM</span>
                 </button>
-                <button type="button" data-filter="ai" aria-pressed="false" onclick="filterByCategory(&#39;ai&#39;)" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+                <button type="button" data-filter="ai" aria-pressed="false" onclick="filterByCategory('ai')" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">psychology</span>
-                  <span data-i18n="filterAi" data-design-text-token="label-md" class="font-label text-label-md">AI SYSTEMS</span>
+                  <span data-i18n="filterAi" class="font-label text-label-md">AI SYSTEMS</span>
                 </button>
-                <button type="button" data-filter="digital" aria-pressed="false" onclick="filterByCategory(&#39;digital&#39;)" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+                <button type="button" data-filter="digital" aria-pressed="false" onclick="filterByCategory('digital')" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">computer</span>
-                  <span data-i18n="filterDigital" data-design-text-token="label-md" class="font-label text-label-md">DIGITAL TOOLS</span>
+                  <span data-i18n="filterDigital" class="font-label text-label-md">DIGITAL TOOLS</span>
                 </button>
               </div>
             </div>
 
-            <!-- 4-Column Project Cards Grid -->
-            <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
-              <!-- Cards rendered by inline script for clean bilingual + filter switching -->
-            </div>
+            <!-- Project Cards Grid (rendered by script) -->
+            <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch"></div>
 
-            <!-- Toggle All HTML Files -->
             <div class="flex justify-center pt-gutter-xs">
-              <button id="toggleAllBtn" type="button" onclick="toggleShowAll()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+              <button id="toggleAllBtn" type="button" onclick="toggleShowAll()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">apps</span>
-                <span id="toggleAllLabel" data-i18n="showAllFiles" data-design-text-token="label-md" class="font-label text-label-md">Show All HTML Files (33)</span>
+                <span id="toggleAllLabel" class="font-label text-label-md">Show All HTML Files (33)</span>
               </button>
             </div>
 
           </div>
 
-          <!-- Right 3 Columns: Technical Index Sidebar -->
+          <!-- Technical Index Sidebar -->
           <aside class="lg:col-span-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
             <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
               <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">bar_chart</span>
-              <h3 data-i18n="indexTitle" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">TECHNICAL INDEX</h3>
+              <h3 data-i18n="indexTitle" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">TECHNICAL INDEX</h3>
             </div>
 
             <div class="flex flex-col gap-gutter-sm">
-              <button type="button" onclick="filterByCategory(&#39;engineering&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+              <button type="button" onclick="filterByCategory('engineering')" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">factory</span>
-                <span data-i18n="idxIndustrial" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">INDUSTRIAL SYSTEMS</span>
+                <span data-i18n="idxIndustrial" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">INDUSTRIAL SYSTEMS</span>
               </button>
 
-              <button type="button" onclick="filterByCategory(&#39;engineering&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+              <button type="button" onclick="filterByCategory('engineering')" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">code</span>
-                <span data-i18n="idxDigitalEng" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">DIGITAL ENGINEERING</span>
+                <span data-i18n="idxDigitalEng" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">DIGITAL ENGINEERING</span>
               </button>
 
-              <button type="button" onclick="filterByCategory(&#39;ai&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+              <button type="button" onclick="filterByCategory('ai')" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">psychology</span>
-                <span data-i18n="idxAi" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">AI &amp; ANALYTICS</span>
+                <span data-i18n="idxAi" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">AI &amp; ANALYTICS</span>
               </button>
 
-              <button type="button" onclick="filterByCategory(&#39;cad&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+              <button type="button" onclick="filterByCategory('cad')" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">view_in_ar</span>
-                <span data-i18n="idxCad" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">CAD / CAM</span>
+                <span data-i18n="idxCad" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">CAD / CAM</span>
               </button>
 
-              <button type="button" onclick="filterByCategory(&#39;digital&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+              <button type="button" onclick="filterByCategory('digital')" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">hub</span>
-                <span data-i18n="idxSmart" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">SMART SOLUTIONS</span>
+                <span data-i18n="idxSmart" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">SMART SOLUTIONS</span>
               </button>
             </div>
 
-            <!-- Glowing Globe Visual -->
             <div class="relative rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface-container-lowest">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCp0hL93OkimUVEY7Solr7yK8gEoRcRusLKEgZ9Jt0c_2NJ9QnLXNVYa1t5KtsGcawO-cLBBqtkUglwoEIajySD4FWL12hdEGk--1_155-_tKsGP4dQ0bvEJG6Vf1diLMY-HEdw0cpa-YjR-0xEJBOfr4XTC53McIfgt2NtlUjAe-sUVNL0vPBoQur3A00rR-MYli4O0KUIVOeskc5ZilMXudbnynn81Vped52jlFmaNK6pXZq5wL5TOtaqQ" alt="Digital wireframe globe highlighting Iraq" class="w-full h-44 object-cover">
               <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between px-gutter-sm py-gutter-xs rounded-DEFAULT bg-dark-surface/90 border border-dark-outline-variant">
-                <span data-i18n="globeLabel" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Basra, Iraq Hub</span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-amber-gold tabular-nums">30.5° N, 47.8° E</span>
+                <span data-i18n="globeLabel" class="font-label text-label-sm text-dark-on-surface">Basra, Iraq Hub</span>
+                <span class="font-mono text-mono-sm text-amber-gold tabular-nums">30.5° N, 47.8° E</span>
               </div>
             </div>
           </aside>
@@ -470,21 +458,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-gutter-sm">
           <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">person</span>
-          <span data-i18n="footerIdentity" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+          <span data-i18n="footerIdentity" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
             Alaa Mohammed | Materials Engineer &amp; Developer
           </span>
         </div>
 
         <div class="flex items-center gap-gutter-sm">
           <span class="text-amber-gold font-mono text-mono-sm" aria-hidden="true">///</span>
-          <span data-i18n="footerCenter" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary tracking-widest">
+          <span data-i18n="footerCenter" class="font-label text-label-md text-light-primary dark:text-dark-primary tracking-widest">
             ENGINEERING · TECHNOLOGY · INNOVATION
           </span>
           <span class="text-amber-gold font-mono text-mono-sm" aria-hidden="true">///</span>
         </div>
 
         <div class="flex items-center gap-gutter-md">
-          <span data-i18n="footerDate" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+          <span data-i18n="footerDate" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
             Basra, Iraq | 2024–2026
           </span>
           <div class="flex items-center gap-gutter-sm">
@@ -502,33 +490,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <!-- Project Viewer: runs each project HTML file in its own full-screen interface -->
+  <div id="projectViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" class="hidden fixed inset-0 z-[60] bg-dark-background flex flex-col">
+    <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm bg-dark-surface border-b border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button type="button" onclick="closeViewer()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-electric-cyan transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-i18n="viewerBack" class="font-label text-label-md">Back to Portfolio</span>
+        </button>
+        <span id="viewerTitle" class="font-title text-title-md text-dark-on-surface truncate">Project</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a id="viewerNewTab" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container border border-amber-gold hover:bg-amber-gold transition-colors">
+          <span data-i18n="viewerNewTab" class="font-label text-label-md">Open in New Tab</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        </a>
+        <button type="button" onclick="closeViewer()" aria-label="Close project" class="w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:border-electric-cyan">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+    <iframe id="viewerFrame" title="Project" class="flex-1 w-full border-0" allow="fullscreen; clipboard-write; camera; microphone" allowfullscreen></iframe>
+  </div>
+
   <!-- Project Details Modal -->
   <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="hidden fixed inset-0 z-50 bg-dark-background/80 flex items-center justify-center p-gutter-md">
     <div class="w-full max-w-2xl rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
       <div class="relative h-56 bg-dark-surface-container-lowest">
-        <img id="modalImg" src="https://lh3.googleusercontent.com/aida/ALJJyrBSQIrMCphFphWbBteHuNTTSyZadav41ed609UpvXQ4TaaYdyZjUgqn3vZ8l0S-pOxmPnWAvg6iFuL6MYbxegUxm92o1Fu_TFzuaiSiT5_HeeNS1eWNJ_8J443Geworm-Qd7233NXvDrTiku7M1NvdbrgApiEIpOdo8HZxWcGwbPpagm8JgAFeW2qf68f4IVCzv7BuLvSuNC2hMeWoKgcBtnlFK16q6NjA5ZdRcmP2VKcqcCuQAasX9" alt class="w-full h-full object-cover">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
         <button type="button" onclick="closeProjectModal()" aria-label="Close project details" class="absolute top-gutter-sm right-gutter-sm w-9 h-9 rounded-full bg-dark-surface/90 text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:border-electric-cyan">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
         </button>
       </div>
       <div class="p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
-          <span id="modalCategory" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Engineering</span>
-          <span id="modalFile" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">axiom-pid-3d.html</span>
+          <span id="modalCategory" class="font-label text-label-md text-light-primary dark:text-dark-primary">Engineering</span>
+          <span id="modalFile" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">axiom-pid-3d.html</span>
         </div>
-        <h3 id="modalTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">AXIOM P&amp;ID + 3D PLANT</h3>
-        <p id="modalDesc" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Interactive 3D process plant and P&amp;ID control simulation built for industrial engineering workflows.
-        </p>
+        <h3 id="modalTitle" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">AXIOM P&amp;ID + 3D PLANT</h3>
+        <p id="modalDesc" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
         <div id="modalTech" class="flex flex-wrap gap-gutter-xs"></div>
-        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
           <button type="button" onclick="closeProjectModal()" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
-            <span data-i18n="modalClose" data-design-text-token="label-md" class="font-label text-label-md">Close</span>
+            <span data-i18n="modalClose" class="font-label text-label-md">Close</span>
           </button>
-          <a id="modalRepoLink" href="./axiom-pid-3d.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container border border-amber-gold hover:bg-amber-gold transition-colors duration-state-change">
-            <span data-i18n="modalOpenSource" data-design-text-token="label-md" class="font-label text-label-md">Launch Interface</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <a id="modalRepoLink" href="https://github.com/alaamohammed864/myweb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-electric-cyan">
+            <span data-i18n="modalOpenSource" class="font-label text-label-md">View Source Code</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
           </a>
+          <button id="modalRunBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container border border-amber-gold hover:bg-amber-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span data-i18n="modalRun" class="font-label text-label-md">Run Project</span>
+          </button>
         </div>
       </div>
     </div>
@@ -538,28 +551,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" class="hidden fixed inset-0 z-50 bg-dark-background/80 flex items-center justify-center p-gutter-md">
     <div class="w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between">
-        <h3 id="aboutModalTitle" data-i18n="aboutTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">About Alaa Mohammed</h3>
+        <h3 id="aboutModalTitle" data-i18n="aboutTitle" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">About Alaa Mohammed</h3>
         <button type="button" onclick="closeAboutModal()" aria-label="Close about dialog" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
         </button>
       </div>
-      <p data-i18n="aboutBio" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <p data-i18n="aboutBio" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
         Materials Engineer and Digital Systems Developer based in Basra, Iraq. Specializing in interactive 3D industrial plant simulations, CAD/CAM web studios, AI healthcare diagnostics, and enterprise digital platforms.
       </p>
       <div class="grid grid-cols-2 gap-gutter-sm">
         <div class="p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
-          <div data-i18n="aboutSpec1Title" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Engineering</div>
-          <div data-i18n="aboutSpec1Desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">P&amp;ID, CCPP 3D, Structural FEA</div>
+          <div data-i18n="aboutSpec1Title" class="font-label text-label-md text-light-primary dark:text-dark-primary">Engineering</div>
+          <div data-i18n="aboutSpec1Desc" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">P&amp;ID, CCPP 3D, Structural FEA</div>
         </div>
         <div class="p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
-          <div data-i18n="aboutSpec2Title" data-design-text-token="label-md" class="font-label text-label-md text-amber-gold">Software &amp; AI</div>
-          <div data-i18n="aboutSpec2Desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Three.js, CAD/CAM, Medical AI</div>
+          <div data-i18n="aboutSpec2Title" class="font-label text-label-md text-amber-gold">Software &amp; AI</div>
+          <div data-i18n="aboutSpec2Desc" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Three.js, CAD/CAM, Medical AI</div>
         </div>
       </div>
     </div>
   </div>
 
-  <script data-stitch-original-script="2ac229448637d86d===../../images/proj_axiom_pid.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||eede87a18b31ba84===../../images/proj_triage_iq.jpg|||3f7fe87406a264ad===../../images/proj_iraq_apps.jpg|||abaaa18b5f55c34f===../../images/proj_vitalflow_ai.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg|||df0f9459dcccf033===../../images/proj_ccpp_3d.jpg|||3fb3e0cadb183c15===../../images/proj_smartpos.jpg|||6b5789fb23e57245===../../images/proj_xiom_nuclear.jpg|||6b5789fb23e57245===../../images/proj_xiom_nuclear.jpg|||6b5789fb23e57245===../../images/proj_xiom_nuclear.jpg|||6b5789fb23e57245===../../images/proj_xiom_nuclear.jpg|||cd93ef99b5456ab2===../../images/proj_strucal.jpg|||857c4d1180d0658b===../../images/proj_ccpp_infographic.jpg|||df0f9459dcccf033===../../images/proj_ccpp_3d.jpg|||483f8f942297cada===../../images/proj_basra_oil_training.jpg|||915bd1038364af33===../../images/proj_basra_learn_hub.jpg|||46040da681d10566===../../images/proj_prompt_builder.jpg|||46040da681d10566===../../images/proj_prompt_builder.jpg|||abaaa18b5f55c34f===../../images/proj_vitalflow_ai.jpg|||eede87a18b31ba84===../../images/proj_triage_iq.jpg|||eede87a18b31ba84===../../images/proj_triage_iq.jpg|||7400b5acaf1a5363===../../images/proj_koi_treating.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg">
+  <script>
     let currentLang = 'en';
     let currentFilter = 'all';
     let showAllFiles = false;
@@ -605,9 +618,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         footerIdentity: 'Alaa Mohammed | Materials Engineer & Developer',
         footerCenter: 'ENGINEERING · TECHNOLOGY · INNOVATION',
         footerDate: 'Basra, Iraq | 2024–2026',
-        openProject: 'Open Project',
+        openProject: 'Run',
+        details: 'Details',
         modalClose: 'Close',
-        modalOpenSource: 'Launch Interface',
+        modalOpenSource: 'View Source Code',
+        modalRun: 'Run Project',
+        viewerBack: 'Back to Portfolio',
+        viewerNewTab: 'Open in New Tab',
         showAllFiles: 'Show All HTML Files (33)',
         showFeaturedOnly: 'Show Featured Archive (8)',
         aboutTitle: 'About Alaa Mohammed',
@@ -657,9 +674,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         footerIdentity: 'علاء محمد | مهندس مواد ومطور أنظمة',
         footerCenter: 'الهندسة · التكنولوجيا · الابتكار',
         footerDate: 'البصرة، العراق | 2024–2026',
-        openProject: 'فتح المشروع',
+        openProject: 'تشغيل',
+        details: 'التفاصيل',
         modalClose: 'إغلاق',
-        modalOpenSource: 'تشغيل الواجهة',
+        modalOpenSource: 'عرض الكود المصدري',
+        modalRun: 'تشغيل المشروع',
+        viewerBack: 'العودة للمحفظة',
+        viewerNewTab: 'فتح في تبويب جديد',
         showAllFiles: 'عرض جميع ملفات HTML (33)',
         showFeaturedOnly: 'عرض المشاريع الرئيسية (8)',
         aboutTitle: 'عن المهندس علاء محمد',
@@ -696,7 +717,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'triage-iq',
         featured: true,
         category: 'ai',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCNaOloKQa0LGJc8m0l18OE4Z7R8kwYCghCxNEzYm6cWWI6cdh2UxcWlv-tKiUK5cgyQe2I3u32W7RvWogeIhHOmZ8Ay8LFd8FYZhe2jCFQW-CRhGTA2cSLVcuoCzQulvUGgmoahYy4IEq40eCQWdHY4QbVb4QuMPl0ntuL_VLQtTumMY4Z6NqvIhxruTDXModpyjTk5i1efhNGPndGxC5mMzC0RLXMpyIGQuVEedSfKEiIov2bBbWP',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDTT4F1hmS5pGY-ZOFuPTWPmt4iLJksQ515K7rUkmb2vtGgNS9WcjFikkHsmHmvmlfPz82YZGitQY8DuNLPmF2lhQ8se4vMotHoBXUoXksl2TxOSh3KwWRSseLfhasj3nvDt64ptiPYalKz3G2zWs2MmN4akv-3gCqs7kzyxHmBSpWjwzj4-zlNlSjXd5vyhO3TMQmmCDDMlHC2X4YdhAZg-91stu_vW6iFvCR61jMSGHV2Pone4zR8',
         file: 'TriageIQ_Enterprise.html',
         tech: ['Workflow', 'AI Triage', 'React', 'Analytics'],
         en: { title: 'TRIAGEIQ ENTERPRISE', subtitle: 'Emergency Management', badge: 'Healthcare', desc: 'Enterprise emergency department triage and patient prioritization command center with real-time queue telemetry.' },
@@ -726,7 +747,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'axiom-suite',
         featured: true,
         category: 'engineering',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDVd9Iw0YTW-2f0wvPm0fUFudAliwoWbKXuj-m0rec2jWd7DN0p_FO27m0TD8UJOZIA4BGJVVnXQ7fMSUJR2a29iz5WqvadpgOVTm-wyPrt_fMbVHNS6wv3k_Oa48SSBnZfjxeR5BeP31EUoglLphtCNDVxHhV9k11fkookDSG94tdnzWW4KupO1AoxQ6Pr8yx9OejS0YfY91ZzpEKWwLbeq0mp3y8GcUtHawUR3Nl0HoxBvDJtrG9ER9Q',
         file: 'axiom-engineering-suite.html',
         tech: ['HTML5', 'Three.js', 'Engineering Suite'],
         en: { title: 'AXIOM ENGINEERING SUITE', subtitle: 'Integrated Engineering Tools', badge: 'Engineering', desc: 'Comprehensive engineering workspace integrating structural calculations, facility modeling, and technical documentation.' },
@@ -876,7 +897,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'triage-v7-pro',
         featured: false,
         category: 'ai',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCNaOloKQa0LGJc8m0l18OE4Z7R8kwYCghCxNEzYm6cWWI6cdh2UxcWlv-tKiUK5cgyQe2I3u32W7RvWogeIhHOmZ8Ay8LFd8FYZhe2jCFQW-CRhGTA2cSLVcuoCzQulvUGgmoahYy4IEq40eCQWdHY4QbVb4QuMPl0ntuL_VLQtTumMY4Z6NqvIhxruTDXModpyjTk5i1efhNGPndGxC5mMzC0RLXMpyIGQuVEedSfKEiIov2bBbWP',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDTT4F1hmS5pGY-ZOFuPTWPmt4iLJksQ515K7rUkmb2vtGgNS9WcjFikkHsmHmvmlfPz82YZGitQY8DuNLPmF2lhQ8se4vMotHoBXUoXksl2TxOSh3KwWRSseLfhasj3nvDt64ptiPYalKz3G2zWs2MmN4akv-3gCqs7kzyxHmBSpWjwzj4-zlNlSjXd5vyhO3TMQmmCDDMlHC2X4YdhAZg-91stu_vW6iFvCR61jMSGHV2Pone4zR8',
         file: 'IQ Enterprise.html',
         tech: ['Triage', 'Healthcare', 'Enterprise'],
         en: { title: 'TRIAGEIQ V7 PRO', subtitle: 'Emergency Command', badge: 'Healthcare', desc: 'Pro edition of TriageIQ emergency management with rapid severity scoring.' },
@@ -886,7 +907,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'triage-heath',
         featured: false,
         category: 'ai',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCNaOloKQa0LGJc8m0l18OE4Z7R8kwYCghCxNEzYm6cWWI6cdh2UxcWlv-tKiUK5cgyQe2I3u32W7RvWogeIhHOmZ8Ay8LFd8FYZhe2jCFQW-CRhGTA2cSLVcuoCzQulvUGgmoahYy4IEq40eCQWdHY4QbVb4QuMPl0ntuL_VLQtTumMY4Z6NqvIhxruTDXModpyjTk5i1efhNGPndGxC5mMzC0RLXMpyIGQuVEedSfKEiIov2bBbWP',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDTT4F1hmS5pGY-ZOFuPTWPmt4iLJksQ515K7rUkmb2vtGgNS9WcjFikkHsmHmvmlfPz82YZGitQY8DuNLPmF2lhQ8se4vMotHoBXUoXksl2TxOSh3KwWRSseLfhasj3nvDt64ptiPYalKz3G2zWs2MmN4akv-3gCqs7kzyxHmBSpWjwzj4-zlNlSjXd5vyhO3TMQmmCDDMlHC2X4YdhAZg-91stu_vW6iFvCR61jMSGHV2Pone4zR8',
         file: 'heath.html',
         tech: ['Triage', 'Clinical', 'Dashboard'],
         en: { title: 'TRIAGEIQ CLINICAL', subtitle: 'Smart Triage Platform', badge: 'Healthcare', desc: 'Clinical emergency triage interface for rapid patient intake and routing.' },
@@ -966,7 +987,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'axiom-single',
         featured: false,
         category: 'engineering',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDVd9Iw0YTW-2f0wvPm0fUFudAliwoWbKXuj-m0rec2jWd7DN0p_FO27m0TD8UJOZIA4BGJVVnXQ7fMSUJR2a29iz5WqvadpgOVTm-wyPrt_fMbVHNS6wv3k_Oa48SSBnZfjxeR5BeP31EUoglLphtCNDVxHhV9k11fkookDSG94tdnzWW4KupO1AoxQ6Pr8yx9OejS0YfY91ZzpEKWwLbeq0mp3y8GcUtHawUR3Nl0HoxBvDJtrG9ER9Q',
         file: 'AXIOM Engineering Suite - Single File Application.html',
         tech: ['Single File', 'Engineering', 'JS'],
         en: { title: 'AXIOM SINGLE-FILE APP', subtitle: 'Portable Engineering Suite', badge: 'Engineering', desc: 'Self-contained single-file edition of the AXIOM Engineering Suite.' },
@@ -976,7 +997,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'axiom-site-1',
         featured: false,
         category: 'engineering',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDVd9Iw0YTW-2f0wvPm0fUFudAliwoWbKXuj-m0rec2jWd7DN0p_FO27m0TD8UJOZIA4BGJVVnXQ7fMSUJR2a29iz5WqvadpgOVTm-wyPrt_fMbVHNS6wv3k_Oa48SSBnZfjxeR5BeP31EUoglLphtCNDVxHhV9k11fkookDSG94tdnzWW4KupO1AoxQ6Pr8yx9OejS0YfY91ZzpEKWwLbeq0mp3y8GcUtHawUR3Nl0HoxBvDJtrG9ER9Q',
         file: 'axiom-engineering-site.html',
         tech: ['Web Portal', 'Engineering', 'UI'],
         en: { title: 'AXIOM PORTAL', subtitle: 'Building The Future', badge: 'Engineering', desc: 'Web portal showcasing AXIOM Engineering Suite modules and capabilities.' },
@@ -986,7 +1007,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'axiom-site-2',
         featured: false,
         category: 'engineering',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDVd9Iw0YTW-2f0wvPm0fUFudAliwoWbKXuj-m0rec2jWd7DN0p_FO27m0TD8UJOZIA4BGJVVnXQ7fMSUJR2a29iz5WqvadpgOVTm-wyPrt_fMbVHNS6wv3k_Oa48SSBnZfjxeR5BeP31EUoglLphtCNDVxHhV9k11fkookDSG94tdnzWW4KupO1AoxQ6Pr8yx9OejS0YfY91ZzpEKWwLbeq0mp3y8GcUtHawUR3Nl0HoxBvDJtrG9ER9Q',
         file: 'axiom-engineering.html',
         tech: ['Landing', 'Engineering', 'UI'],
         en: { title: 'AXIOM OVERVIEW', subtitle: 'Engineering Showcase', badge: 'Engineering', desc: 'Overview page for AXIOM Engineering tools and digital workflows.' },
@@ -996,7 +1017,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         id: 'axiom-site-3',
         featured: false,
         category: 'engineering',
-        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDVd9Iw0YTW-2f0wvPm0fUFudAliwoWbKXuj-m0rec2jWd7DN0p_FO27m0TD8UJOZIA4BGJVVnXQ7fMSUJR2a29iz5WqvadpgOVTm-wyPrt_fMbVHNS6wv3k_Oa48SSBnZfjxeR5BeP31EUoglLphtCNDVxHhV9k11fkookDSG94tdnzWW4KupO1AoxQ6Pr8yx9OejS0YfY91ZzpEKWwLbeq0mp3y8GcUtHawUR3Nl0HoxBvDJtrG9ER9Q',
         file: 'axiom_engineering_site.html',
         tech: ['Suite', 'Web', 'Engineering'],
         en: { title: 'AXIOM WEB SUITE', subtitle: 'Engineering Platform', badge: 'Engineering', desc: 'Web-based platform interface for the AXIOM Engineering Suite.' },
@@ -1004,6 +1025,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     ];
 
+    /* ---------- Helpers ---------- */
+    // Relative URL: works on GitHub Pages (https://USER.github.io/myweb/) and when opened locally.
+    // encodeURI handles file names that contain spaces, e.g. "New Text Document.html".
+    function projectUrl(file) {
+      return './' + encodeURI(file);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    /* ---------- Rendering ---------- */
     function renderProjects() {
       const grid = document.getElementById('projectsGrid');
       const byCat = currentFilter === 'all' ? projects : projects.filter(p => p.category === currentFilter);
@@ -1020,31 +1053,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       grid.innerHTML = visible.map(p => {
         const copy = p[currentLang];
-        const openLabel = i18n[currentLang].openProject;
-        const liveUrl = `./${encodeURIComponent(p.file)}`;
+        const t = i18n[currentLang];
         return `
           <article
-            data-component-id="card-action"
-            data-component-type="card"
-            data-component-variant="action"
-            onclick="openProjectModal('${p.id}')"
+            role="button" tabindex="0"
+            onclick="runProject('${p.id}')"
+            onkeydown="if(event.key==='Enter'){runProject('${p.id}')}"
             class="cursor-pointer h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change overflow-hidden flex flex-col justify-between p-gutter-sm gap-gutter-sm"
           >
             <div class="flex flex-col gap-gutter-sm">
               <div class="rounded-sm overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface-container-lowest">
-                <img src="${p.img}" alt="${copy.title}" class="w-full h-36 object-cover" />
+                <img src="${p.img}" alt="${escapeHtml(copy.title)}" class="w-full h-36 object-cover" />
               </div>
               <header class="flex flex-col gap-gutter-xs px-gutter-xs">
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${copy.title}</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${copy.subtitle}</p>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${escapeHtml(copy.title)}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(copy.subtitle)}</p>
               </header>
             </div>
-            <footer class="flex items-center justify-between px-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">${copy.badge}</span>
-              <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm">${openLabel}</span>
-                <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
-              </a>
+            <footer class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">${escapeHtml(copy.badge)}</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="event.stopPropagation(); openProjectModal('${p.id}')" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="font-label text-label-sm">${t.details}</span>
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+                </button>
+                <a href="${projectUrl(p.file)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="font-label text-label-sm">${t.openProject}</span>
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
             </footer>
           </article>
         `;
@@ -1072,18 +1109,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       renderProjects();
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'ar' : 'en';
-      const html = document.documentElement;
-      html.lang = currentLang;
-      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langLabel').textContent = currentLang === 'en' ? 'AR | EN' : 'EN | AR';
+    /* ---------- Language / Theme ---------- */
+    function applyI18n() {
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (i18n[currentLang][key]) {
           el.textContent = i18n[currentLang][key];
         }
       });
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langLabel').textContent = currentLang === 'en' ? 'AR | EN' : 'EN | AR';
+      applyI18n();
       renderProjects();
     }
 
@@ -1093,6 +1135,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('themeIcon').textContent = isDark ? 'dark_mode' : 'light_mode';
     }
 
+    /* ---------- Project viewer (runs the project HTML itself) ---------- */
+    function runProject(id) {
+      const project = projects.find(p => p.id === id);
+      if (!project) return;
+      const url = projectUrl(project.file);
+      const frame = document.getElementById('viewerFrame');
+      document.getElementById('viewerTitle').textContent = project[currentLang].title;
+      document.getElementById('viewerNewTab').href = url;
+      frame.title = project[currentLang].title;
+      frame.src = url;
+      closeProjectModal();
+      document.getElementById('projectViewer').classList.remove('hidden');
+      document.body.classList.add('viewer-open');
+    }
+
+    function closeViewer() {
+      document.getElementById('projectViewer').classList.add('hidden');
+      document.getElementById('viewerFrame').src = 'about:blank';
+      document.body.classList.remove('viewer-open');
+    }
+
+    /* ---------- Modals ---------- */
     function openProjectModal(id) {
       const project = projects.find(p => p.id === id);
       if (!project) return;
@@ -1103,9 +1167,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('modalFile').textContent = project.file;
       document.getElementById('modalTitle').textContent = copy.title;
       document.getElementById('modalDesc').textContent = copy.desc;
-      document.getElementById('modalRepoLink').href = `./${encodeURIComponent(project.file)}`;
+      document.getElementById('modalRepoLink').href = 'https://github.com/alaamohammed864/myweb/blob/main/' + encodeURI(project.file);
+      document.getElementById('modalRunBtn').onclick = () => runProject(project.id);
       document.getElementById('modalTech').innerHTML = project.tech.map(t =>
-        `<span class="px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">${t}</span>`
+        `<span class="px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">${escapeHtml(t)}</span>`
       ).join('');
       document.getElementById('projectModal').classList.remove('hidden');
     }
@@ -1122,10 +1187,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('aboutModal').classList.add('hidden');
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!document.getElementById('projectViewer').classList.contains('hidden')) { closeViewer(); return; }
+      closeProjectModal();
+      closeAboutModal();
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
       renderProjects();
     });
   </script>
-
 
 </body></html>
