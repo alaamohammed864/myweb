@@ -1,1172 +1,1131 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ENG_ALAA MOHAMMED | محفظة المشاريع الهندسية</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #00d4ff;
-            --secondary: #0099cc;
-            --accent: #ff6b6b;
-            --dark: #0a0e17;
-            --darker: #050810;
-            --card-bg: rgba(16, 24, 39, 0.8);
-            --text: #e2e8f0;
-            --text-muted: #94a3b8;
-            --gradient-1: linear-gradient(135deg, #00d4ff 0%, #0099cc 50%, #0066aa 100%);
-            --gradient-2: linear-gradient(45deg, #ff6b6b 0%, #feca57 100%);
-            --glow: 0 0 20px rgba(0, 212, 255, 0.3);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Cairo', sans-serif;
-            background: var(--darker);
-            color: var(--text);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Animated Background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: var(--darker);
-            overflow: hidden;
-        }
-
-        .bg-animation::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
-            animation: rotate 20s linear infinite;
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .grid-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 5%;
-            background: rgba(5, 8, 16, 0.9);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s ease;
-        }
-
-        .logo {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 900;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            position: relative;
-            padding: 0.5rem 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-1);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8rem 5% 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            text-align: center;
-            max-width: 900px;
-            z-index: 1;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1.5rem;
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 50px;
-            font-size: 0.9rem;
-            color: var(--primary);
-            margin-bottom: 2rem;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4); }
-            50% { box-shadow: 0 0 0 10px rgba(0, 212, 255, 0); }
-        }
-
-        .hero h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 900;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-        }
-
-        .hero h1 .highlight {
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            margin-bottom: 3rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 4rem;
-            margin-top: 4rem;
-            flex-wrap: wrap;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--primary);
-            display: block;
-        }
-
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* Filter Section */
-        .filter-section {
-            padding: 2rem 5%;
-            background: rgba(16, 24, 39, 0.5);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 80px;
-            z-index: 100;
-            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
-        }
-
-        .filter-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 0.75rem 1.5rem;
-            background: transparent;
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            color: var(--text-muted);
-            border-radius: 50px;
-            cursor: pointer;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--gradient-1);
-            border-color: transparent;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: var(--glow);
-        }
-
-        /* Projects Grid */
-        .projects-section {
-            padding: 4rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-title h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 4px;
-            background: var(--gradient-1);
-            border-radius: 2px;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(0, 212, 255, 0.1);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            cursor: pointer;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--gradient-1);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 0;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            border-color: rgba(0, 212, 255, 0.5);
-            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
-        }
-
-        .project-card:hover::before {
-            opacity: 0.05;
-        }
-
-        .card-header {
-            padding: 2rem;
-            position: relative;
-            z-index: 1;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .card-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--gradient-1);
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
-        }
-
-        .card-category {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background: rgba(0, 212, 255, 0.1);
-            color: var(--primary);
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.75rem;
-        }
-
-        .card-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: white;
-        }
-
-        .card-description {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .card-footer {
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .tech-stack {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .tech-tag {
-            width: 30px;
-            height: 30px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover .tech-tag {
-            background: rgba(0, 212, 255, 0.2);
-            color: var(--primary);
-        }
-
-        .card-action {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: gap 0.3s ease;
-        }
-
-        .project-card:hover .card-action {
-            gap: 1rem;
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(5, 8, 16, 0.95);
-            border-top: 1px solid rgba(0, 212, 255, 0.1);
-            padding: 4rem 5% 2rem;
-            margin-top: 6rem;
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-        }
-
-        .footer-section h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-        }
-
-        .footer-section p, .footer-section a {
-            color: var(--text-muted);
-            text-decoration: none;
-            line-height: 2;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: var(--primary);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            width: 45px;
-            height: 45px;
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background: var(--gradient-1);
-            border-color: transparent;
-            transform: translateY(-3px);
-            box-shadow: var(--glow);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 3rem;
-            margin-top: 3rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* Scroll to Top */
-        .scroll-top {
-            position: fixed;
-            bottom: 2rem;
-            left: 2rem;
-            width: 50px;
-            height: 50px;
-            background: var(--gradient-1);
-            border: none;
-            border-radius: 50%;
-            color: white;
-            font-size: 1.2rem;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            box-shadow: var(--glow);
-            z-index: 999;
-        }
-
-        .scroll-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .scroll-top:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero-stats {
-                gap: 2rem;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .filter-container {
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                padding-bottom: 1rem;
-            }
-        }
-
-        /* Loading Animation */
-        .loading {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--darker);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-
-        .loading.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .loader {
-            width: 60px;
-            height: 60px;
-            border: 3px solid rgba(0, 212, 255, 0.1);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--darker);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--gradient-1);
-            border-radius: 5px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--secondary);
-        }
-    </style>
-<base target="_blank">
+<!DOCTYPE html><html lang="en" dir="ltr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alaa Mohammed — Engineering Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-cyan': '#00A8E8',
+        'amber-gold': '#F59E0B',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'light-primary': '#00658D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00A8E8',
+        'light-on-primary-container': '#003952',
+        'light-secondary': '#3B637B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BAE2FF',
+        'light-on-secondary-container': '#3E657E',
+        'light-tertiary': '#8C5000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E2881C',
+        'light-on-tertiary-container': '#512C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#171C20',
+        'light-surface': '#F6FAFF',
+        'light-surface-dim': '#D6DAE0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FA',
+        'light-surface-container': '#EAEEF4',
+        'light-surface-container-high': '#E4E9EE',
+        'light-surface-container-highest': '#DEE3E8',
+        'light-on-surface': '#171C20',
+        'light-surface-variant': '#D9E4ED',
+        'light-on-surface-variant': '#3E4850',
+        'light-outline': '#6E7881',
+        'light-outline-variant': '#BDC8D1',
+        'light-inverse-surface': '#2C3135',
+        'light-inverse-on-surface': '#EDF1F7',
+        'light-inverse-primary': '#83CFFF',
+        'dark-primary': '#83CFFF',
+        'dark-on-primary': '#00344B',
+        'dark-primary-container': '#00A8E8',
+        'dark-on-primary-container': '#003952',
+        'dark-secondary': '#A4CCE8',
+        'dark-on-secondary': '#02344B',
+        'dark-secondary-container': '#162A45',
+        'dark-on-secondary-container': '#A4CCE8',
+        'dark-tertiary': '#FFB873',
+        'dark-on-tertiary': '#4B2800',
+        'dark-tertiary-container': '#E2881C',
+        'dark-on-tertiary-container': '#512C00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#070D19',
+        'dark-on-background': '#E6EEF8',
+        'dark-surface': '#0B1424',
+        'dark-surface-dim': '#070D19',
+        'dark-surface-bright': '#1D2D49',
+        'dark-surface-container-lowest': '#060B15',
+        'dark-surface-container-low': '#0E192D',
+        'dark-surface-container': '#122038',
+        'dark-surface-container-high': '#182946',
+        'dark-surface-container-highest': '#1F3354',
+        'dark-on-surface': '#E6EEF8',
+        'dark-surface-variant': '#1D2D49',
+        'dark-on-surface-variant': '#9FB3C8',
+        'dark-outline': '#4B6584',
+        'dark-outline-variant': '#223759',
+        'dark-inverse-surface': '#DEE3E8',
+        'dark-inverse-on-surface': '#171C20',
+        'dark-inverse-primary': '#00658D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] p,
+    html[dir="rtl"] span,
+    html[dir="rtl"] a,
+    html[dir="rtl"] button {
+      font-family: 'Cairo', 'Space Grotesk', sans-serif !important;
+    }
+  </style>
 </head>
-<body>
-    <!-- Loading Screen -->
-    <div class="loading" id="loading">
-        <div class="loader"></div>
-    </div>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-electric-cyan selection:text-dark-on-primary">
 
-    <!-- Background Elements -->
-    <div class="bg-animation"></div>
-    <div class="grid-overlay"></div>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <a href="#" class="logo">
-            <i class="fas fa-cube"></i>
-            <span>ENG.ALAA</span>
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/95 dark:bg-dark-surface/95">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+
+        <!-- Brand Mark -->
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="40" height="32" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 32L14 4H20L24 16L28 4H34L44 32H37L31 14L26 28H22L17 14L11 32H4Z" fill="#00A8E8"></path>
+            <path d="M22 28L28 10L34 28H22Z" fill="#F59E0B"></path>
+            <rect x="8" y="21" width="12" height="4" fill="#F59E0B"></rect>
+          </svg>
+          <div class="flex flex-col">
+            <span data-i18n="brandName" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">Alaa Mohammed</span>
+            <span data-i18n="brandSub" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Engineering Portfolio</span>
+          </div>
         </a>
-        <ul class="nav-links">
-            <li><a href="#home">الرئيسية</a></li>
-            <li><a href="#projects">المشاريع</a></li>
-            <li><a href="#about">عني</a></li>
-            <li><a href="#contact">تواصل</a></li>
-        </ul>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <i class="fas fa-code"></i>
-                <span>مطور ومهندس برمجيات</span>
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
+          <a href="#home" data-nav="home" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-secondary-container dark:bg-dark-secondary-container border border-electric-cyan text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">home</span>
+            <span data-i18n="navHome" data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+          </a>
+          <a href="#projects" data-nav="projects" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+            <span data-i18n="navProjects" data-design-text-token="label-md" class="font-label text-label-md">Projects</span>
+          </a>
+          <a href="#projects" data-nav="engineering" onclick="filterByCategory(&#39;engineering&#39;)" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
+            <span data-i18n="navEngineering" data-design-text-token="label-md" class="font-label text-label-md">Engineering</span>
+          </a>
+          <a href="#projects" data-nav="digital" onclick="filterByCategory(&#39;digital&#39;)" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">desktop_windows</span>
+            <span data-i18n="navDigital" data-design-text-token="label-md" class="font-label text-label-md">Digital Systems</span>
+          </a>
+          <button type="button" onclick="openAboutModal()" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-i18n="navAbout" data-design-text-token="label-md" class="font-label text-label-md">About</span>
+          </button>
+          <a href="#contact" class="nav-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-light-outline-variant dark:hover:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span data-i18n="navContact" data-design-text-token="label-md" class="font-label text-label-md">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Utility Controls: AR | EN + Theme Toggle -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: chip-action -->
+          <button id="langToggleBtn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="toggleLanguage()" aria-label="Switch language between Arabic and English" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">language</span>
+            <span id="langLabel" data-design-text-token="label-md" class="font-label text-label-md">AR | EN</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="themeToggleBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+            <span id="themeIcon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section id="home" class="relative overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-dark-background">
+        <!-- Hero Background Media -->
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTGKn3kRRjoQuawJIg-ffVsziQWgu-mSBs3Y8Lt2yGe7qEoiGs5rAQ0F5Q3sgfJ0Odg7KhrEhVe-yyJMuklVQxst0-YiOTX8fq6SOec6PuUq7446AVk8nr_xxrDNpEOKFNOsymBS9MTS0dIALSeuzvOJdwaWdM8ZkJ-FXL3Oa7QeQ8kTXM-Zk-zsyN4sx4mFY24uUH24J1FBVK4IpDwdL2phA2-IIxuVRrY5E7nLhn4yjH91B0wSKqtzCPlt_zhQ" alt="Industrial petrochemical plant and engineering blueprint visualization" class="w-full h-full object-cover object-center opacity-90">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark-background via-dark-background/85 to-dark-background/30"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-background via-transparent to-dark-background/40"></div>
+        </div>
+
+        <div class="relative max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <!-- Left Hero Copy -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="text-amber-gold font-mono text-mono-sm" aria-hidden="true">///</span>
+              <span data-i18n="heroEyebrow" data-design-text-token="label-md" class="font-label text-label-md text-dark-primary tracking-wider">INNOVATION · ENGINEERING · EXCELLENCE</span>
             </div>
-            <h1>
-                محفظة <span class="highlight">المشاريع الهندسية</span>
-                <br>والتطبيقات المتخصصة
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+              <span data-i18n="heroFirst">ALAA</span>
+              <span data-i18n="heroLast" class="text-amber-gold">MOHAMMED</span>
             </h1>
-            <p>
-                مجموعة شاملة من التطبيقات والأدوات الهندسية المتقدمة في مجالات 
-                التصميم الميكانيكي، المحاكاة، والأنظمة الذكية
+
+            <p data-i18n="heroRole" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tracking-wide">
+              MATERIALS ENGINEER · DIGITAL SYSTEMS DEVELOPER
             </p>
-            
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number" data-target="35">0</span>
-                    <span class="stat-label">مشروع</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-target="12">0</span>
-                    <span class="stat-label">تخصص</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-target="100">0</span>
-                    <span class="stat-label">% جودة</span>
-                </div>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" data-i18n="heroTagline" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+              Engineering Systems, Industrial Intelligence and Interactive Software
+            </p>
+
+            <div class="flex items-center gap-gutter-xs text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">location_on</span>
+              <span data-i18n="heroLocation" data-design-text-token="body-md" class="font-body text-body-md">Basra, Iraq</span>
             </div>
-        </div>
-    </section>
 
-    <!-- Filter Section -->
-    <div class="filter-section">
-        <div class="filter-container">
-            <button class="filter-btn active" data-filter="all">
-                <i class="fas fa-th-large"></i>
-                الكل
-            </button>
-            <button class="filter-btn" data-filter="engineering">
-                <i class="fas fa-cogs"></i>
-                هندسي
-            </button>
-            <button class="filter-btn" data-filter="cad">
-                <i class="fas fa-drafting-compass"></i>
-                CAD/CAM
-            </button>
-            <button class="filter-btn" data-filter="simulation">
-                <i class="fas fa-atom"></i>
-                محاكاة
-            </button>
-            <button class="filter-btn" data-filter="nuclear">
-                <i class="fas fa-radiation"></i>
-                نووي
-            </button>
-            <button class="filter-btn" data-filter="ai">
-                <i class="fas fa-brain"></i>
-                ذكاء اصطناعي
-            </button>
-            <button class="filter-btn" data-filter="enterprise">
-                <i class="fas fa-building"></i>
-                مؤسسي
-            </button>
-        </div>
-    </div>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#projects" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container border border-amber-gold font-label hover:bg-amber-gold transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+                <span data-i18n="ctaExplore" data-design-text-token="label-lg" class="font-label text-label-lg">Explore My Projects</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
 
-    <!-- Projects Section -->
-    <section class="projects-section" id="projects">
-        <div class="section-title">
-            <h2>المشاريع</h2>
-            <p style="color: var(--text-muted); margin-top: 1rem;">اختر المشروع لعرض التفاصيل والوصول إليه</p>
-        </div>
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openAboutModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline font-label hover:border-electric-cyan hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                <span data-i18n="ctaAbout" data-design-text-token="label-lg" class="font-label text-label-lg">About Me</span>
+              </button>
+            </div>
+          </div>
 
-        <div class="projects-grid" id="projectsGrid">
-            <!-- Projects will be inserted here by JavaScript -->
+          <!-- Right Hero Callout -->
+          <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-start self-start pt-gutter-md">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-lowest/75 border border-dark-outline-variant">
+              <p data-i18n="heroMotto" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface italic">
+                Build Smart... Engineer Better... <span class="text-amber-gold not-italic font-mono">///</span>
+              </p>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
+
+      <!-- Stats Ribbon -->
+      <section aria-label="Portfolio highlights" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-md grid grid-cols-2 md:grid-cols-5 gap-gutter-md items-center">
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">settings</span>
+            </div>
+            <div>
+              <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">8+</div>
+              <div data-i18n="statProjects" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Major Projects</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">code</span>
+            </div>
+            <div>
+              <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">15+</div>
+              <div data-i18n="statApps" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Web Applications</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">view_in_ar</span>
+            </div>
+            <div>
+              <div data-i18n="statModels" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">3D Models &amp; Simulations</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg text-amber-gold" aria-hidden="true">emoji_events</span>
+            </div>
+            <div>
+              <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">100%</div>
+              <div data-i18n="statCommit" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Commitment</div>
+            </div>
+          </div>
+
+          <div class="col-span-2 md:col-span-1 flex items-center md:justify-end gap-gutter-xs">
+            <span class="text-amber-gold font-mono text-mono-sm" aria-hidden="true">///</span>
+            <span data-i18n="statTagline" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant italic">Turning Ideas into Intelligent Solutions</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Workspace Grid: Project Archive (9 cols) + Technical Index Sidebar (3 cols) -->
+      <section id="projects" class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 9 Columns: Project Archive -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+            <!-- Archive Header & Filters -->
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-DEFAULT bg-amber-gold/15 border border-amber-gold/40 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md text-amber-gold" aria-hidden="true">folder</span>
+                </div>
+                <div>
+                  <h2 data-i18n="archiveTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">PROJECT ARCHIVE</h2>
+                  <p data-i18n="archiveSub" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">A collection of innovative engineering and digital solutions</p>
+                </div>
+              </div>
+
+              <!-- Filter Chips -->
+              <div role="group" aria-label="Filter projects by category" class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" data-filter="all" aria-pressed="true" onclick="filterByCategory(&#39;all&#39;)" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-secondary-container dark:bg-dark-secondary-container border border-electric-cyan text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">grid_view</span>
+                  <span data-i18n="filterAll" data-design-text-token="label-md" class="font-label text-label-md">ALL</span>
+                </button>
+                <button type="button" data-filter="engineering" aria-pressed="false" onclick="filterByCategory(&#39;engineering&#39;)" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">settings</span>
+                  <span data-i18n="filterEng" data-design-text-token="label-md" class="font-label text-label-md">ENGINEERING</span>
+                </button>
+                <button type="button" data-filter="cad" aria-pressed="false" onclick="filterByCategory(&#39;cad&#39;)" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">precision_manufacturing</span>
+                  <span data-i18n="filterCad" data-design-text-token="label-md" class="font-label text-label-md">CAD-CAM</span>
+                </button>
+                <button type="button" data-filter="ai" aria-pressed="false" onclick="filterByCategory(&#39;ai&#39;)" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">psychology</span>
+                  <span data-i18n="filterAi" data-design-text-token="label-md" class="font-label text-label-md">AI SYSTEMS</span>
+                </button>
+                <button type="button" data-filter="digital" aria-pressed="false" onclick="filterByCategory(&#39;digital&#39;)" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">computer</span>
+                  <span data-i18n="filterDigital" data-design-text-token="label-md" class="font-label text-label-md">DIGITAL TOOLS</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4-Column Project Cards Grid -->
+            <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+              <!-- Cards rendered by inline script for clean bilingual + filter switching -->
+            </div>
+
+            <!-- Toggle All HTML Files -->
+            <div class="flex justify-center pt-gutter-xs">
+              <button id="toggleAllBtn" type="button" onclick="toggleShowAll()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">apps</span>
+                <span id="toggleAllLabel" data-i18n="showAllFiles" data-design-text-token="label-md" class="font-label text-label-md">Show All HTML Files (33)</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Right 3 Columns: Technical Index Sidebar -->
+          <aside class="lg:col-span-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">bar_chart</span>
+              <h3 data-i18n="indexTitle" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">TECHNICAL INDEX</h3>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <button type="button" onclick="filterByCategory(&#39;engineering&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">factory</span>
+                <span data-i18n="idxIndustrial" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">INDUSTRIAL SYSTEMS</span>
+              </button>
+
+              <button type="button" onclick="filterByCategory(&#39;engineering&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">code</span>
+                <span data-i18n="idxDigitalEng" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">DIGITAL ENGINEERING</span>
+              </button>
+
+              <button type="button" onclick="filterByCategory(&#39;ai&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">psychology</span>
+                <span data-i18n="idxAi" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">AI &amp; ANALYTICS</span>
+              </button>
+
+              <button type="button" onclick="filterByCategory(&#39;cad&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">view_in_ar</span>
+                <span data-i18n="idxCad" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">CAD / CAM</span>
+              </button>
+
+              <button type="button" onclick="filterByCategory(&#39;digital&#39;)" class="w-full text-start p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">hub</span>
+                <span data-i18n="idxSmart" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">SMART SOLUTIONS</span>
+              </button>
+            </div>
+
+            <!-- Glowing Globe Visual -->
+            <div class="relative rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCp0hL93OkimUVEY7Solr7yK8gEoRcRusLKEgZ9Jt0c_2NJ9QnLXNVYa1t5KtsGcawO-cLBBqtkUglwoEIajySD4FWL12hdEGk--1_155-_tKsGP4dQ0bvEJG6Vf1diLMY-HEdw0cpa-YjR-0xEJBOfr4XTC53McIfgt2NtlUjAe-sUVNL0vPBoQur3A00rR-MYli4O0KUIVOeskc5ZilMXudbnynn81Vped52jlFmaNK6pXZq5wL5TOtaqQ" alt="Digital wireframe globe highlighting Iraq" class="w-full h-44 object-cover">
+              <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between px-gutter-sm py-gutter-xs rounded-DEFAULT bg-dark-surface/90 border border-dark-outline-variant">
+                <span data-i18n="globeLabel" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Basra, Iraq Hub</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-amber-gold tabular-nums">30.5° N, 47.8° E</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+    </main>
 
     <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>ENG_ALAA MOHAMMED</h3>
-                <p>مهندس برمجيات متخصص في تطوير التطبيقات الهندسية والأنظمة المتخصصة</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-github"></i></a>
-                    <a href="#"><i class="fab fa-linkedin"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h3>روابط سريعة</h3>
-                <p><a href="#home">الرئيسية</a></p>
-                <p><a href="#projects">المشاريع</a></p>
-                <p><a href="#">GitHub</a></p>
-                <p><a href="#">السيرة الذاتية</a></p>
-            </div>
-            <div class="footer-section">
-                <h3>التواصل</h3>
-                <p><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8eebe3efe7e2ceebf6efe3fee2eba0ede1e3">[email&#160;protected]</a></p>
-                <p><i class="fas fa-map-marker-alt"></i> العراق</p>
-                <p><i class="fas fa-globe"></i> www.example.com</p>
-            </div>
+    <footer id="contact" class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">person</span>
+          <span data-i18n="footerIdentity" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            Alaa Mohammed | Materials Engineer &amp; Developer
+          </span>
         </div>
-        <div class="footer-bottom">
-            <p>© 2026 ENG_ALAA MOHAMMED. جميع الحقوق محفوظة.</p>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="text-amber-gold font-mono text-mono-sm" aria-hidden="true">///</span>
+          <span data-i18n="footerCenter" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary tracking-widest">
+            ENGINEERING · TECHNOLOGY · INNOVATION
+          </span>
+          <span class="text-amber-gold font-mono text-mono-sm" aria-hidden="true">///</span>
         </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-i18n="footerDate" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            Basra, Iraq | 2024–2026
+          </span>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="https://github.com/alaamohammed864/myweb" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+            </a>
+            <a href="mailto:alaa@engineering.iq" aria-label="Email Alaa Mohammed" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
     </footer>
 
-    <!-- Scroll to Top Button -->
-    <button class="scroll-top" id="scrollTop">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+  </div>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // Projects Data based on your files
-        const projects = [
-            {
-                id: 1,
-                title: "AXIOM Engineering Suite",
-                category: "engineering",
-                description: "منصة هندسية متكاملة للتحليل والتصميم المتقدم",
-                icon: "fa-cube",
-                file: "axiom-engineering-suite.html",
-                tech: ["HTML5", "CSS3", "JS"]
-            },
-            {
-                id: 2,
-                title: "AXIOM PID 3D",
-                category: "simulation",
-                description: "نظام محاكاة ثلاثي الأبعاد للتحكم PID",
-                icon: "fa-project-diagram",
-                file: "axiom-pid-3d.html",
-                tech: ["Three.js", "WebGL", "JS"]
-            },
-            {
-                id: 3,
-                title: "Basra Learn Hub",
-                category: "enterprise",
-                description: "منصة تعليمية تفاعلية لمحافظة البصرة",
-                icon: "fa-graduation-cap",
-                file: "basra-learn-hub-main.html",
-                tech: ["React", "Node.js"]
-            },
-            {
-                id: 4,
-                title: "Blackbox Output",
-                category: "engineering",
-                description: "نظام عرض وتحليل البيانات الهندسية",
-                icon: "fa-box",
-                file: "blackbox-output-code.html",
-                tech: ["Python", "D3.js"]
-            },
-            {
-                id: 5,
-                title: "CAD Studio Pro",
-                category: "cad",
-                description: "استوديو CAD احترافي للتصميم الهندسي",
-                icon: "fa-drafting-compass",
-                file: "CAD_CAM_Studio_Pro_v31.html",
-                tech: ["Canvas", "SVG", "JS"]
-            },
-            {
-                id: 6,
-                title: "CAM31 Studio",
-                category: "cad",
-                description: "نظام CAM متقدم للتصنيع الآلي",
-                icon: "fa-industry",
-                file: "CAM31.html",
-                tech: ["WebGL", "Three.js"]
-            },
-            {
-                id: 7,
-                title: "CCPP 3D Enhanced",
-                category: "simulation",
-                description: "محاكاة ثلاثية الأبعاد لمحطات التوليد المركبة",
-                icon: "fa-solar-panel",
-                file: "ccpp_3d_enhanced.html",
-                tech: ["Three.js", "Physics"]
-            },
-            {
-                id: 8,
-                title: "CCPP Infographic",
-                category: "engineering",
-                description: "رسومات بيانية تفاعلية لمحطات CCPP",
-                icon: "fa-chart-pie",
-                file: "ccpp_infographic.html",
-                tech: ["D3.js", "SVG"]
-            },
-            {
-                id: 9,
-                title: "Check Engine",
-                category: "engineering",
-                description: "نظام تشخيص وصيانة المحركات",
-                icon: "fa-car",
-                file: "checken.html",
-                tech: ["AI", "Diagnostics"]
-            },
-            {
-                id: 10,
-                title: "Enterprise Suite",
-                category: "enterprise",
-                description: "حلول متكاملة للمؤسسات",
-                icon: "fa-building",
-                file: "Enterprise.html",
-                tech: ["ERP", "Cloud"]
-            },
-            {
-                id: 11,
-                title: "Health Monitor",
-                category: "enterprise",
-                description: "نظام مراقبة صحي ذكي",
-                icon: "fa-heartbeat",
-                file: "heath.html",
-                tech: ["IoT", "AI"]
-            },
-            {
-                id: 12,
-                title: "IQ Enterprise",
-                category: "enterprise",
-                description: "نظام إدارة موارد المؤسسات الذكي",
-                icon: "fa-brain",
-                file: "IQ_Enterprise.html",
-                tech: ["AI", "Big Data"]
-            },
-            {
-                id: 13,
-                title: "Iraq Apps Interactive",
-                category: "enterprise",
-                description: "تطبيقات تفاعلية للخدمات العراقية",
-                icon: "fa-flag",
-                file: "iraq_Apps_Interactive_v3.html",
-                tech: ["Mobile", "Web"]
-            },
-            {
-                id: 14,
-                title: "IKG System",
-                category: "engineering",
-                description: "نظام إدارة المعرفة الهندسي",
-                icon: "fa-book",
-                file: "ikg.html",
-                tech: ["Database", "AI"]
-            },
-            {
-                id: 15,
-                title: "Smart POS",
-                category: "enterprise",
-                description: "نظام نقاط بيع ذكي",
-                icon: "fa-cash-register",
-                file: "SmartPOS.html",
-                tech: ["Payment", "Cloud"]
-            },
-            {
-                id: 16,
-                title: "Structural Analysis",
-                category: "engineering",
-                description: "تحليل إنشائي متقدم",
-                icon: "fa-building",
-                file: "strucal.html",
-                tech: ["FEA", "Math"]
-            },
-            {
-                id: 17,
-                title: "Triagel Enterprise",
-                category: "enterprise",
-                description: "نظام تصنيف وإدارة المهام",
-                icon: "fa-tasks",
-                file: "Triagel_Q_Enterprise.html",
-                tech: ["Workflow", "AI"]
-            },
-            {
-                id: 18,
-                title: "VitalFlow AI",
-                category: "ai",
-                description: "منصة ذكاء اصطناعي للتحليلات الحيوية",
-                icon: "fa-heartbeat",
-                file: "vitalflow-ai-main.html",
-                tech: ["ML", "Python"]
-            },
-            {
-                id: 19,
-                title: "VRT System",
-                category: "simulation",
-                description: "نظام الواقع الافتراضي التدريبي",
-                icon: "fa-vr-cardboard",
-                file: "vrt.html",
-                tech: ["VR", "Unity"]
-            },
-            {
-                id: 20,
-                title: "XIOM Nuclear Suite",
-                category: "nuclear",
-                description: "منصة متكاملة للتطبيقات النووية",
-                icon: "fa-atom",
-                file: "xiom_nuclear_suite.html",
-                tech: ["Nuclear", "Safety"]
-            },
-            {
-                id: 21,
-                title: "XIOM Nuclear V4",
-                category: "nuclear",
-                description: "الإصدار الرابع من المنصة النووية",
-                icon: "fa-radiation",
-                file: "xiom_nuclear_suite_v4.html",
-                tech: ["React", "Nuclear"]
-            },
-            {
-                id: 22,
-                title: "XIOM Nuclear Suite 1",
-                category: "nuclear",
-                description: "وحدة النظام النووي الأساسية",
-                icon: "fa-atom",
-                file: "xiom_nuclear_suite1.html",
-                tech: ["Core", "Safety"]
-            },
-            {
-                id: 23,
-                title: "YTG Platform",
-                category: "engineering",
-                description: "منصة YTG للحلول الهندسية",
-                icon: "fa-cogs",
-                file: "ytg.html",
-                tech: ["Full Stack"]
-            },
-            {
-                id: 24,
-                title: "Qwen Assistant",
-                category: "ai",
-                description: "مساعد ذكي مبني على Qwen",
-                icon: "fa-robot",
-                file: "Qwen_fixed_v2.html",
-                tech: ["AI", "LLM"]
-            },
-            {
-                id: 25,
-                title: "Qwen Interface",
-                category: "ai",
-                description: "واجهة تفاعلية للنموذج اللغوي",
-                icon: "fa-comments",
-                file: "Qwen_html_20260321.html",
-                tech: ["NLP", "UI"]
-            },
-            {
-                id: 26,
-                title: "Enterprise Dashboard",
-                category: "enterprise",
-                description: "لوحة تحكم مؤسسية متقدمة",
-                icon: "fa-chart-line",
-                file: "eytr.html",
-                tech: ["Dashboard", "Analytics"]
-            },
-            {
-                id: 27,
-                title: "Prayer Times",
-                category: "enterprise",
-                description: "تطبيق مواقيت الصلاة",
-                icon: "fa-mosque",
-                file: "pray.html",
-                tech: ["Mobile", "API"]
-            }
-        ];
+  <!-- Project Details Modal -->
+  <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="hidden fixed inset-0 z-50 bg-dark-background/80 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-2xl rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+      <div class="relative h-56 bg-dark-surface-container-lowest">
+        <img id="modalImg" src="https://lh3.googleusercontent.com/aida/ALJJyrBSQIrMCphFphWbBteHuNTTSyZadav41ed609UpvXQ4TaaYdyZjUgqn3vZ8l0S-pOxmPnWAvg6iFuL6MYbxegUxm92o1Fu_TFzuaiSiT5_HeeNS1eWNJ_8J443Geworm-Qd7233NXvDrTiku7M1NvdbrgApiEIpOdo8HZxWcGwbPpagm8JgAFeW2qf68f4IVCzv7BuLvSuNC2hMeWoKgcBtnlFK16q6NjA5ZdRcmP2VKcqcCuQAasX9" alt class="w-full h-full object-cover">
+        <button type="button" onclick="closeProjectModal()" aria-label="Close project details" class="absolute top-gutter-sm right-gutter-sm w-9 h-9 rounded-full bg-dark-surface/90 text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:border-electric-cyan">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="modalCategory" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Engineering</span>
+          <span id="modalFile" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">axiom-pid-3d.html</span>
+        </div>
+        <h3 id="modalTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">AXIOM P&amp;ID + 3D PLANT</h3>
+        <p id="modalDesc" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Interactive 3D process plant and P&amp;ID control simulation built for industrial engineering workflows.
+        </p>
+        <div id="modalTech" class="flex flex-wrap gap-gutter-xs"></div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" onclick="closeProjectModal()" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span data-i18n="modalClose" data-design-text-token="label-md" class="font-label text-label-md">Close</span>
+          </button>
+          <a id="modalRepoLink" href="./axiom-pid-3d.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container border border-amber-gold hover:bg-amber-gold transition-colors duration-state-change">
+            <span data-i18n="modalOpenSource" data-design-text-token="label-md" class="font-label text-label-md">Launch Interface</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            // Hide loading
-            setTimeout(() => {
-                document.getElementById('loading').classList.add('hidden');
-            }, 1000);
+  <!-- About Me Modal -->
+  <div id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" class="hidden fixed inset-0 z-50 bg-dark-background/80 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-xl rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="aboutModalTitle" data-i18n="aboutTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">About Alaa Mohammed</h3>
+        <button type="button" onclick="closeAboutModal()" aria-label="Close about dialog" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p data-i18n="aboutBio" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Materials Engineer and Digital Systems Developer based in Basra, Iraq. Specializing in interactive 3D industrial plant simulations, CAD/CAM web studios, AI healthcare diagnostics, and enterprise digital platforms.
+      </p>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <div data-i18n="aboutSpec1Title" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Engineering</div>
+          <div data-i18n="aboutSpec1Desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">P&amp;ID, CCPP 3D, Structural FEA</div>
+        </div>
+        <div class="p-gutter-sm rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <div data-i18n="aboutSpec2Title" data-design-text-token="label-md" class="font-label text-label-md text-amber-gold">Software &amp; AI</div>
+          <div data-i18n="aboutSpec2Desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Three.js, CAD/CAM, Medical AI</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            // Render projects
-            renderProjects('all');
-            
-            // Animate stats
-            animateStats();
-            
-            // Setup filters
-            setupFilters();
-            
-            // Setup scroll effects
-            setupScrollEffects();
-        });
+  <script data-stitch-original-script="2ac229448637d86d===../../images/proj_axiom_pid.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||eede87a18b31ba84===../../images/proj_triage_iq.jpg|||3f7fe87406a264ad===../../images/proj_iraq_apps.jpg|||abaaa18b5f55c34f===../../images/proj_vitalflow_ai.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg|||df0f9459dcccf033===../../images/proj_ccpp_3d.jpg|||3fb3e0cadb183c15===../../images/proj_smartpos.jpg|||6b5789fb23e57245===../../images/proj_xiom_nuclear.jpg|||6b5789fb23e57245===../../images/proj_xiom_nuclear.jpg|||6b5789fb23e57245===../../images/proj_xiom_nuclear.jpg|||6b5789fb23e57245===../../images/proj_xiom_nuclear.jpg|||cd93ef99b5456ab2===../../images/proj_strucal.jpg|||857c4d1180d0658b===../../images/proj_ccpp_infographic.jpg|||df0f9459dcccf033===../../images/proj_ccpp_3d.jpg|||483f8f942297cada===../../images/proj_basra_oil_training.jpg|||915bd1038364af33===../../images/proj_basra_learn_hub.jpg|||46040da681d10566===../../images/proj_prompt_builder.jpg|||46040da681d10566===../../images/proj_prompt_builder.jpg|||abaaa18b5f55c34f===../../images/proj_vitalflow_ai.jpg|||eede87a18b31ba84===../../images/proj_triage_iq.jpg|||eede87a18b31ba84===../../images/proj_triage_iq.jpg|||7400b5acaf1a5363===../../images/proj_koi_treating.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||bfd785afe8c2725c===../../images/proj_cad_cam.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg|||33f2f9e78675bb47===../../images/proj_axiom_suite.jpg">
+    let currentLang = 'en';
+    let currentFilter = 'all';
+    let showAllFiles = false;
 
-        // Render Projects
-        function renderProjects(filter) {
-            const grid = document.getElementById('projectsGrid');
-            grid.innerHTML = '';
-            
-            const filtered = filter === 'all' 
-                ? projects 
-                : projects.filter(p => p.category === filter);
-            
-            filtered.forEach((project, index) => {
-                const card = createProjectCard(project, index);
-                grid.appendChild(card);
-            });
+    const i18n = {
+      en: {
+        brandName: 'Alaa Mohammed',
+        brandSub: 'Engineering Portfolio',
+        navHome: 'Home',
+        navProjects: 'Projects',
+        navEngineering: 'Engineering',
+        navDigital: 'Digital Systems',
+        navAbout: 'About',
+        navContact: 'Contact',
+        heroEyebrow: 'INNOVATION · ENGINEERING · EXCELLENCE',
+        heroFirst: 'ALAA',
+        heroLast: 'MOHAMMED',
+        heroRole: 'MATERIALS ENGINEER · DIGITAL SYSTEMS DEVELOPER',
+        heroTagline: 'Engineering Systems, Industrial Intelligence and Interactive Software',
+        heroLocation: 'Basra, Iraq',
+        ctaExplore: 'Explore My Projects',
+        ctaAbout: 'About Me',
+        heroMotto: 'Build Smart... Engineer Better...',
+        statProjects: 'Major Projects',
+        statApps: 'Web Applications',
+        statModels: '3D Models & Simulations',
+        statCommit: 'Commitment',
+        statTagline: 'Turning Ideas into Intelligent Solutions',
+        archiveTitle: 'PROJECT ARCHIVE',
+        archiveSub: 'A collection of innovative engineering and digital solutions',
+        filterAll: 'ALL',
+        filterEng: 'ENGINEERING',
+        filterCad: 'CAD-CAM',
+        filterAi: 'AI SYSTEMS',
+        filterDigital: 'DIGITAL TOOLS',
+        indexTitle: 'TECHNICAL INDEX',
+        idxIndustrial: 'INDUSTRIAL SYSTEMS',
+        idxDigitalEng: 'DIGITAL ENGINEERING',
+        idxAi: 'AI & ANALYTICS',
+        idxCad: 'CAD / CAM',
+        idxSmart: 'SMART SOLUTIONS',
+        globeLabel: 'Basra, Iraq Hub',
+        footerIdentity: 'Alaa Mohammed | Materials Engineer & Developer',
+        footerCenter: 'ENGINEERING · TECHNOLOGY · INNOVATION',
+        footerDate: 'Basra, Iraq | 2024–2026',
+        openProject: 'Open Project',
+        modalClose: 'Close',
+        modalOpenSource: 'Launch Interface',
+        showAllFiles: 'Show All HTML Files (33)',
+        showFeaturedOnly: 'Show Featured Archive (8)',
+        aboutTitle: 'About Alaa Mohammed',
+        aboutBio: 'Materials Engineer and Digital Systems Developer based in Basra, Iraq. Specializing in interactive 3D industrial plant simulations, CAD/CAM web studios, AI healthcare diagnostics, and enterprise digital platforms.',
+        aboutSpec1Title: 'Engineering',
+        aboutSpec1Desc: 'P&ID, CCPP 3D, Structural FEA',
+        aboutSpec2Title: 'Software & AI',
+        aboutSpec2Desc: 'Three.js, CAD/CAM, Medical AI'
+      },
+      ar: {
+        brandName: 'علاء محمد',
+        brandSub: 'المحفظة الهندسية',
+        navHome: 'الرئيسية',
+        navProjects: 'المشاريع',
+        navEngineering: 'الهندسة',
+        navDigital: 'الأنظمة الرقمية',
+        navAbout: 'عني',
+        navContact: 'تواصل',
+        heroEyebrow: 'الابتكار · الهندسة · التميز',
+        heroFirst: 'علاء',
+        heroLast: 'محمد',
+        heroRole: 'مهندس مواد · مطور أنظمة رقمية',
+        heroTagline: 'الأنظمة الهندسية، الذكاء الصناعي، والبرمجيات التفاعلية',
+        heroLocation: 'البصرة، العراق',
+        ctaExplore: 'استكشف مشاريعي',
+        ctaAbout: 'عني',
+        heroMotto: 'ابنِ بذكاء... هندس بإتقان...',
+        statProjects: 'مشاريع رئيسية',
+        statApps: 'تطبيقات ويب',
+        statModels: 'نماذج ومحاكاة ثلاثية الأبعاد',
+        statCommit: 'الالتزام والجودة',
+        statTagline: 'تحويل الأفكار إلى حلول ذكية',
+        archiveTitle: 'أرشيف المشاريع',
+        archiveSub: 'مجموعة من الحلول الهندسية والرقمية المبتكرة',
+        filterAll: 'الكل',
+        filterEng: 'هندسي',
+        filterCad: 'CAD-CAM',
+        filterAi: 'أنظمة الذكاء',
+        filterDigital: 'أدوات رقمية',
+        indexTitle: 'الفهرس التقني',
+        idxIndustrial: 'الأنظمة الصناعية',
+        idxDigitalEng: 'الهندسة الرقمية',
+        idxAi: 'الذكاء الاصطناعي والتحليلات',
+        idxCad: 'التصميم والتصنيع CAD/CAM',
+        idxSmart: 'الحلول الذكية',
+        globeLabel: 'مركز البصرة، العراق',
+        footerIdentity: 'علاء محمد | مهندس مواد ومطور أنظمة',
+        footerCenter: 'الهندسة · التكنولوجيا · الابتكار',
+        footerDate: 'البصرة، العراق | 2024–2026',
+        openProject: 'فتح المشروع',
+        modalClose: 'إغلاق',
+        modalOpenSource: 'تشغيل الواجهة',
+        showAllFiles: 'عرض جميع ملفات HTML (33)',
+        showFeaturedOnly: 'عرض المشاريع الرئيسية (8)',
+        aboutTitle: 'عن المهندس علاء محمد',
+        aboutBio: 'مهندس مواد ومطور أنظمة رقمية مقيم في البصرة، العراق. متخصص في محاكاة المنشآت الصناعية ثلاثية الأبعاد، استوديوهات التصميم CAD/CAM، أنظمة الذكاء الاصطناعي الطبية، والمنصات الرقمية للمؤسسات.',
+        aboutSpec1Title: 'الهندسة',
+        aboutSpec1Desc: 'P&ID، محاكاة CCPP 3D، التحليل الإنشائي',
+        aboutSpec2Title: 'البرمجيات والذكاء',
+        aboutSpec2Desc: 'Three.js، CAD/CAM، الذكاء الطبي'
+      }
+    };
+
+    const projects = [
+      {
+        id: 'axiom-pid',
+        featured: true,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBSQIrMCphFphWbBteHuNTTSyZadav41ed609UpvXQ4TaaYdyZjUgqn3vZ8l0S-pOxmPnWAvg6iFuL6MYbxegUxm92o1Fu_TFzuaiSiT5_HeeNS1eWNJ_8J443Geworm-Qd7233NXvDrTiku7M1NvdbrgApiEIpOdo8HZxWcGwbPpagm8JgAFeW2qf68f4IVCzv7BuLvSuNC2hMeWoKgcBtnlFK16q6NjA5ZdRcmP2VKcqcCuQAasX9',
+        file: 'axiom-pid-3d.html',
+        tech: ['Three.js', 'WebGL', 'P&ID', 'Process Control'],
+        en: { title: 'AXIOM P&ID + 3D PLANT', subtitle: 'Process Engineering & Control', badge: 'Engineering', desc: 'Dual-view industrial process control environment combining interactive P&ID schematics with real-time 3D plant visualization.' },
+        ar: { title: 'AXIOM P&ID + 3D PLANT', subtitle: 'هندسة العمليات والتحكم', badge: 'هندسي', desc: 'بيئة تحكم صناعي مزدوجة تجمع بين مخططات P&ID التفاعلية ومحاكاة المنشأة ثلاثية الأبعاد.' }
+      },
+      {
+        id: 'cad-cam',
+        featured: true,
+        category: 'cad',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKg8iPx1Y0wdkB_ZGS7IBW2sPBcO4VO-iDCvW0P-1ZgIhP3MABGrosAFiulPZvkTA9Jsq6mRiyPuUIN_8EmeSvASWh78whfWVgEIzcl1dizB7Dp-B1wcU7SYPmL0HQxIzTLZ4A91dDNAiU6YjTZf3JLE_vYRyY19MqS2V10aJTT-MMEwiTUoAWIYX3z4dba6SCGXOKPoqWeDKxiDomPN8DFTXz6-kkN7uQEnw9UK6K7MirZE8g',
+        file: 'CAD_CAM_Studio_Pro1_v31.html',
+        tech: ['Canvas', 'SVG', 'CNC Toolpaths', 'JS'],
+        en: { title: 'CAD/CAM STUDIO PRO', subtitle: 'Advanced Manufacturing', badge: 'CAD-CAM', desc: 'Browser-based precision CAD/CAM studio for mechanical part modeling, dimensional inspection, and CNC manufacturing workflows.' },
+        ar: { title: 'CAD/CAM STUDIO PRO', subtitle: 'التصنيع المتقدم', badge: 'CAD-CAM', desc: 'استوديو تصميم وتصنيع ميكانيكي متكامل في المتصفح لنمذجة القطع ومسارات التصنيع CNC.' }
+      },
+      {
+        id: 'triage-iq',
+        featured: true,
+        category: 'ai',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCNaOloKQa0LGJc8m0l18OE4Z7R8kwYCghCxNEzYm6cWWI6cdh2UxcWlv-tKiUK5cgyQe2I3u32W7RvWogeIhHOmZ8Ay8LFd8FYZhe2jCFQW-CRhGTA2cSLVcuoCzQulvUGgmoahYy4IEq40eCQWdHY4QbVb4QuMPl0ntuL_VLQtTumMY4Z6NqvIhxruTDXModpyjTk5i1efhNGPndGxC5mMzC0RLXMpyIGQuVEedSfKEiIov2bBbWP',
+        file: 'TriageIQ_Enterprise.html',
+        tech: ['Workflow', 'AI Triage', 'React', 'Analytics'],
+        en: { title: 'TRIAGEIQ ENTERPRISE', subtitle: 'Emergency Management', badge: 'Healthcare', desc: 'Enterprise emergency department triage and patient prioritization command center with real-time queue telemetry.' },
+        ar: { title: 'TRIAGEIQ ENTERPRISE', subtitle: 'إدارة الطوارئ الطبية', badge: 'رعاية صحية', desc: 'نظام مؤسسي لفرز حالات الطوارئ وإدارة أولويات المرضى مع مؤشرات قياس فورية.' }
+      },
+      {
+        id: 'iraq-apps',
+        featured: true,
+        category: 'digital',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCZic8f-JnNg-Tg-Z6YvMg77ucfkOVWyDltP0nQOKWOjU23ivOBgk0fcd4NH99cpo1dtJjBthzdXzQcO7qGT9f2LYh4Cp_3R2EsBzc4_bvazYZlLsK0kCOkHZFSRoMQ94wfC1ONGazETp4YadiTA4l9nQbXY0vdmA4q2CLumDTkLso2zfunlLvoJJZRr8ndZqCmzVn5YRVzBPwNBH5sY6dGQybazkyKACD6XauxAmRN7dnJeNCQvhG4',
+        file: 'Iraq_Apps_Interactive_v3.html',
+        tech: ['e-Government', 'Interactive Map', 'Web App'],
+        en: { title: 'IRAQ SMART APPLICATIONS', subtitle: 'Digital Services Platform', badge: 'e-Government', desc: 'Unified digital gateway for Iraqi governorate services, featuring interactive geographic navigation and smart service directories.' },
+        ar: { title: 'تطبيقات العراق الذكية', subtitle: 'منصة الخدمات الرقمية', badge: 'حكومة إلكترونية', desc: 'بوابة رقمية موحدة للخدمات العراقية مع خريطة تفاعلية وتصنيفات ذكية للخدمات.' }
+      },
+      {
+        id: 'vitalflow-ai',
+        featured: true,
+        category: 'ai',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIcGYGkC1g0jr-e8QeQ02N72FpnSHaRhVMAlfzrNq9LJZr3YqgwTE-THXsCqXB6vXJi9EQ5gwLVPbcw74_Ek3LkqPfOje2ZoXnzAsvG874h7XipotB8Q_d_lZ-8fFPdB-II5rcNLY0CGob4Fn7Wbf4QKgJgFwiY-54MBUnGFnDUhQYA3vYb47zlUiD5ctAGJw1ggbq-Df-RISY0X58Tvcm5wEIHPFiCdIknMWwF9uq_A3szc7-3J948NE',
+        file: 'vitalflow-ai-main.html',
+        tech: ['ML', 'ECG Telemetry', 'IoT', 'Diagnostics'],
+        en: { title: 'VITALFLOW AI', subtitle: 'Patient Monitoring', badge: 'AI Systems', desc: 'AI-powered vital signs monitoring platform with real-time ECG waveform analysis and predictive clinical alerts.' },
+        ar: { title: 'VITALFLOW AI', subtitle: 'مراقبة المرضى بالذكاء الاصطناعي', badge: 'أنظمة الذكاء', desc: 'منصة ذكاء اصطناعي لمراقبة المؤشرات الحيوية وتحليل تخطيط القلب والتنبيه المبكر.' }
+      },
+      {
+        id: 'axiom-suite',
+        featured: true,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        file: 'axiom-engineering-suite.html',
+        tech: ['HTML5', 'Three.js', 'Engineering Suite'],
+        en: { title: 'AXIOM ENGINEERING SUITE', subtitle: 'Integrated Engineering Tools', badge: 'Engineering', desc: 'Comprehensive engineering workspace integrating structural calculations, facility modeling, and technical documentation.' },
+        ar: { title: 'AXIOM ENGINEERING SUITE', subtitle: 'أدوات هندسية متكاملة', badge: 'هندسي', desc: 'بيئة عمل هندسية متكاملة تجمع الحسابات الإنشائية ونمذجة المنشآت والتقارير التقنية.' }
+      },
+      {
+        id: 'ccpp-3d',
+        featured: true,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAGOAjc__4rQBl5kCZASgRDP3Hj-8SKjKbnPAQqBTEGZURDDANTu2aOU3r-wuM-METi5D7WUsCyXUt8RSwgkBM9Y84QNEBKBhp9Ruu4HhXrZRFVJECQj_eulaDNKFcDw0wA-KbMqQBQfg2JVAGDlnNLURRLmhKU0oi-JaG37II4E5hpW1tdS__n84jJEt0H-IYlbgmya_yxJ9m08i_f8OCIdbRnyWcR7COsUPF8ui-1tFqQaJrk',
+        file: 'ccpp_3d_enhanced.html',
+        tech: ['Three.js', 'Thermodynamics', '3D Simulation'],
+        en: { title: 'CCPP 3D', subtitle: 'Power Plant Simulation', badge: 'Simulation', desc: 'Interactive 3D Combined Cycle Power Plant simulator visualizing gas turbines, HRSG units, and steam cycle efficiency.' },
+        ar: { title: 'CCPP 3D', subtitle: 'محاكاة محطات التوليد المركبة', badge: 'محاكاة', desc: 'محاكاة ثلاثية الأبعاد لمحطات الطاقة المركبة والتوربينات الغازية والبخارية.' }
+      },
+      {
+        id: 'smartpos',
+        featured: true,
+        category: 'digital',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDktfoSxjh3bkf1HONkrLbErFlA6_Qa3VRSePYiGM1vHG7PgdEy8Xcrn0JRPqMXzFcxjCAHSqNbasoFzw535EGHMvXCUlmhBR2v0_ZQZh8AtwJHoMIht31WSQyZMmOT7Oz8Qxe6QUzUKUyfZO1pJQFeJ3tCDB31vCrbjjjSXV2GVXEhtaqTH9kCFrq8hZ0o_Kuz8nu0QzZ40B7y39H7ua1xSXjlNRenZo__i2v0mfTWRjUKOP477g',
+        file: 'SmartPOS.html',
+        tech: ['POS', 'Cloud Sync', 'Inventory', 'JS'],
+        en: { title: 'SMARTPOS', subtitle: 'Retail Point of Sale', badge: 'Business Tools', desc: 'Fast, touch-ready retail Point-of-Sale system with live cart management, itemized receipts, and inventory tracking.' },
+        ar: { title: 'SMARTPOS', subtitle: 'نظام نقاط البيع الذكي', badge: 'أدوات الأعمال', desc: 'نظام نقاط بيع سريع يدعم اللمس مع إدارة الفواتير والمخزون بشكل فوري.' }
+      },
+      {
+        id: 'xiom-nuclear-v4',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCU1efaZ5Up0dzc-KUCd_JqHR5PBnt5Kyy0ip-tZkd8LwVS54TP2XIjOlS6jaigj8n5Km64C6E849Gyj5LgXGDDvCO8EnkQ2pItyqhxdQACLVGPRBhaA-9QW4lReXHCnrT3EMVETiypoldOCCJjRGXuuDsf5GV585nKpyf0eh8zFHaZT5wh4AHWsohDcFzyELbGpe182zwpfl-oEm9SbfaP7qB0ZgiztA5ZzwH5FgcYKMcVC6ciuW2n6NYi',
+        file: 'xiom_nuclear_suite_v4.html',
+        tech: ['Nuclear', 'Safety', 'NPP Simulator'],
+        en: { title: 'XIOM NUCLEAR SUITE V4', subtitle: 'Nuclear Power Plant Suite', badge: 'Nuclear', desc: 'Fourth-generation nuclear power plant simulation and reactor safety telemetry interface.' },
+        ar: { title: 'XIOM NUCLEAR SUITE V4', subtitle: 'منظومة المحطة النووية V4', badge: 'نووي', desc: 'الإصدار الرابع من منصة محاكاة المفاعلات النووية ومراقبة أنظمة الأمان.' }
+      },
+      {
+        id: 'xiom-nuclear-v3',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCU1efaZ5Up0dzc-KUCd_JqHR5PBnt5Kyy0ip-tZkd8LwVS54TP2XIjOlS6jaigj8n5Km64C6E849Gyj5LgXGDDvCO8EnkQ2pItyqhxdQACLVGPRBhaA-9QW4lReXHCnrT3EMVETiypoldOCCJjRGXuuDsf5GV585nKpyf0eh8zFHaZT5wh4AHWsohDcFzyELbGpe182zwpfl-oEm9SbfaP7qB0ZgiztA5ZzwH5FgcYKMcVC6ciuW2n6NYi',
+        file: 'xiom_nuclear_suite.html',
+        tech: ['Nuclear', 'Reactor Core', 'Telemetry'],
+        en: { title: 'XIOM NUCLEAR SUITE V3', subtitle: 'Core Nuclear Platform', badge: 'Nuclear', desc: 'Nuclear engineering simulation suite with thermal-hydraulic monitoring and safety interlocks.' },
+        ar: { title: 'XIOM NUCLEAR SUITE V3', subtitle: 'المنصة النووية V3', badge: 'نووي', desc: 'منصة محاكاة هندسية نووية لمراقبة المفاعل وأنظمة السلامة الحرارية.' }
+      },
+      {
+        id: 'xiom-nuclear-1',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCU1efaZ5Up0dzc-KUCd_JqHR5PBnt5Kyy0ip-tZkd8LwVS54TP2XIjOlS6jaigj8n5Km64C6E849Gyj5LgXGDDvCO8EnkQ2pItyqhxdQACLVGPRBhaA-9QW4lReXHCnrT3EMVETiypoldOCCJjRGXuuDsf5GV585nKpyf0eh8zFHaZT5wh4AHWsohDcFzyELbGpe182zwpfl-oEm9SbfaP7qB0ZgiztA5ZzwH5FgcYKMcVC6ciuW2n6NYi',
+        file: 'xiom_nuclear_suite1.html',
+        tech: ['Nuclear', 'Safety', 'Control'],
+        en: { title: 'XIOM NUCLEAR MODULE 1', subtitle: 'Primary Reactor Module', badge: 'Nuclear', desc: 'Primary nuclear control module and steam generator monitoring interface.' },
+        ar: { title: 'XIOM NUCLEAR MODULE 1', subtitle: 'وحدة المفاعل الأساسية', badge: 'نووي', desc: 'وحدة التحكم النووية الأساسية ومراقبة مولدات البخار.' }
+      },
+      {
+        id: 'vrt-npp',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCU1efaZ5Up0dzc-KUCd_JqHR5PBnt5Kyy0ip-tZkd8LwVS54TP2XIjOlS6jaigj8n5Km64C6E849Gyj5LgXGDDvCO8EnkQ2pItyqhxdQACLVGPRBhaA-9QW4lReXHCnrT3EMVETiypoldOCCJjRGXuuDsf5GV585nKpyf0eh8zFHaZT5wh4AHWsohDcFzyELbGpe182zwpfl-oEm9SbfaP7qB0ZgiztA5ZzwH5FgcYKMcVC6ciuW2n6NYi',
+        file: 'vrt.html',
+        tech: ['NPP Simulator', 'VR Training', 'Safety'],
+        en: { title: 'NPP SIMULATOR (VRT)', subtitle: 'Virtual Reactor Training', badge: 'Simulation', desc: 'Virtual training environment for nuclear power plant operators and emergency drills.' },
+        ar: { title: 'محاكي المفاعل التدريبي (VRT)', subtitle: 'التدريب الافتراضي للمفاعل', badge: 'محاكاة', desc: 'بيئة تدريب افتراضية لمشغلي محطات الطاقة النووية.' }
+      },
+      {
+        id: 'strucal',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBEZhnkJQbDBACSJVZf1xf65x7qt66wxxlQSu01WFa0QnW0h-WwGPFqrWqMUxQQAtBca0Nuk-ajKVKA7QKSPjEFcX0NowzwHLUgeB0CLOWq-WSZKUPRUMZ5N09beIS7y--mDPqNODnVb08BOg_-Yrut3YqGPn0gggQ30CHPCymWa_EPBdb7NzxR0w8iV8eKZP8korYN11Xww5hMe_2mrnH125Y2uqY4n-43nY32GA2ICQEr73w',
+        file: 'strucal.html',
+        tech: ['FEA', 'Structural', 'Truss Analysis'],
+        en: { title: 'STRUCAL ENGINE', subtitle: 'Structural Analysis FEA', badge: 'Engineering', desc: 'Finite element structural analysis engine for beam, truss, and load stress calculations.' },
+        ar: { title: 'محرك STRUCAL الإنشائي', subtitle: 'التحليل الإنشائي المتقدم', badge: 'هندسي', desc: 'محرك تحليل إنشائي لحساب الإجهادات والأحمال والعناصر المحددة.' }
+      },
+      {
+        id: 'ccpp-infographic',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDyMn0oTqLCrcNFfXaxmFuNRYCQF1FtYeGDBsJV9_k8YV3_TSOvrLkEnT-jvmP3pca8aX6TSsfM7rXV_HmjbM6PcOKEzR3n8MZ2NMBGmKKFzYuCsNcrj_5CuggnBN6DOB1w-MrP0SJApJz-pmjcWdmrKwM_jDZmps8XF-a7O5ZRIJDOVqovSDRE6GmKsGdPS3ZmV3qwhlTQDG3bw97CNLR7LLFDRZaaaL35GwBXy2NVpFdG0W3noYY09NKZhWmYIQ',
+        file: 'ccpp_infographic.html',
+        tech: ['Infographic', 'SVG', 'Thermodynamics'],
+        en: { title: 'CCPP INFOGRAPHIC', subtitle: 'Combined Cycle Diagram', badge: 'Engineering', desc: 'Technical infographic detailing gas turbine, HRSG, and steam turbine energy conversion.' },
+        ar: { title: 'إنفوغرافيك محطة CCPP', subtitle: 'مخطط الدورة المركبة', badge: 'هندسي', desc: 'إنفوغرافيك تقني يوضح دورة التوربينات الغازية والبخارية.' }
+      },
+      {
+        id: 'ccpp-3d-base',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAGOAjc__4rQBl5kCZASgRDP3Hj-8SKjKbnPAQqBTEGZURDDANTu2aOU3r-wuM-METi5D7WUsCyXUt8RSwgkBM9Y84QNEBKBhp9Ruu4HhXrZRFVJECQj_eulaDNKFcDw0wA-KbMqQBQfg2JVAGDlnNLURRLmhKU0oi-JaG37II4E5hpW1tdS__n84jJEt0H-IYlbgmya_yxJ9m08i_f8OCIdbRnyWcR7COsUPF8ui-1tFqQaJrk',
+        file: 'New Text Document.html',
+        tech: ['Three.js', '3D Plant', 'Power'],
+        en: { title: 'CCPP 3D INTERACTIVE', subtitle: '3D Power Plant Scene', badge: 'Simulation', desc: 'Interactive 3D Combined Cycle Power Plant scene with camera presets and unit labels.' },
+        ar: { title: 'CCPP 3D التفاعلية', subtitle: 'مشهد محطة الطاقة ثلاثي الأبعاد', badge: 'محاكاة', desc: 'مشهد تفاعلي ثلاثي الأبعاد لمحطة التوليد المركبة.' }
+      },
+      {
+        id: 'basra-oil-training',
+        featured: false,
+        category: 'digital',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBVCenGe8aANmubCmDdLETWoeZqqYm4fqzEixpVOcOOQMtTMOd9YAT_F4R2BHj9di5J97gojXO1gY4ZmNPU-6G7htKURuc6DXwCqSdkSh0bB9-sklVVJxwlW20TEYCXcSrYwj6Xh3P8rKQL1SjtUhNEm8yGYUH4OqlFIxIJ0xkLwzibE7zU-0J898UuPpDq9PSBe6ktMnE59Kx4pXnQEmLfeVLdZpDzSRkWWxCZPfE_Ws611Z73o1C4l5d14nImp6eU',
+        file: 'checken.html',
+        tech: ['E-Learning', 'Oil & Gas', 'Basra'],
+        en: { title: 'BASRA OIL E-TRAINING', subtitle: 'Basra Oil Company Portal', badge: 'Training', desc: 'Electronic training platform for Basra Oil Company covering HSE, operations, and certifications.' },
+        ar: { title: 'منصة تدريب نفط البصرة', subtitle: 'التدريب الإلكتروني - شركة نفط البصرة', badge: 'تدريب', desc: 'منصة التدريب الإلكتروني لشركة نفط البصرة للسلامة والعمليات النفطية.' }
+      },
+      {
+        id: 'basra-learn-hub',
+        featured: false,
+        category: 'digital',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBz3eX6GVszOwFXQMNT83gMxvIaMBecteq0CW5vyob89d4vuwc7o_GtZkO0CU4NLBmq8wXsYf3u527ohN8Ol21PEf_Kzpw28T4wsl6bk9mkUbteQ4tTktuK6CDpQBQb_jKokCrARzgUSrij8rtwgxqmHjRpHCdtX2nfhvVX0Z9346CpQggbjfJY2ZcuEnVr0ENang078Mwbi134PC845uGQ3aLQd3kPCIvhVYlDI5Dpbt468UNwuiGtCDOW0nxp',
+        file: 'basra-learn-hub-main.html',
+        tech: ['Education', 'React', 'Web Hub'],
+        en: { title: 'BASRA LEARN HUB', subtitle: 'Interactive Learning Hub', badge: 'Education', desc: 'Digital learning hub tailored for students and engineers in Basra.' },
+        ar: { title: 'مركز تعلم البصرة', subtitle: 'منصة تعليمية تفاعلية', badge: 'تعليم', desc: 'منصة تعليمية تفاعلية مخصصة للطلبة والمهندسين في البصرة.' }
+      },
+      {
+        id: 'qwen-prompt-v2',
+        featured: false,
+        category: 'ai',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAmYLojyRdyMcMJ8-ibG8z6ARLvu1tVs6hr7NvZ0vq6Xw4Fz_EWgKQd8p6n-McsDiH6DFzGyR3xB_ORkIKy_-IG4mLYiHiYrJWSDA2Eb8V-WEYu9bVPZSAT_9bEfSE77F_A59e3AyZVvTaJIApdTtxzqzqTF3GMWNi6kgxCqrGZyz3kZR32e9_1m64nSslg_6l2mRKyC2V9T-WvugnyyOW-TKOBhIP49C3m_P0vaZr3weAwPDshkNVCB6FQNw',
+        file: 'Qwen_fixed_v2.html',
+        tech: ['AI Prompts', 'LLM', 'Arabic/English'],
+        en: { title: 'PROMPT BUILDER V2', subtitle: 'Iraq Smart Apps AI', badge: 'AI Systems', desc: 'Structured AI prompt builder and workflow generator for smart digital services.' },
+        ar: { title: 'منشئ الأوامر الذكية V2', subtitle: 'تطبيقات العراق الذكية', badge: 'أنظمة الذكاء', desc: 'أداة متكاملة لبناء وتوجيه أوامر الذكاء الاصطناعي للتطبيقات.' }
+      },
+      {
+        id: 'qwen-prompt-full',
+        featured: false,
+        category: 'ai',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAmYLojyRdyMcMJ8-ibG8z6ARLvu1tVs6hr7NvZ0vq6Xw4Fz_EWgKQd8p6n-McsDiH6DFzGyR3xB_ORkIKy_-IG4mLYiHiYrJWSDA2Eb8V-WEYu9bVPZSAT_9bEfSE77F_A59e3AyZVvTaJIApdTtxzqzqTF3GMWNi6kgxCqrGZyz3kZR32e9_1m64nSslg_6l2mRKyC2V9T-WvugnyyOW-TKOBhIP49C3m_P0vaZr3weAwPDshkNVCB6FQNw',
+        file: 'Qwen_html_20260321_m0jbnha8s.html',
+        tech: ['NLP', 'Prompt Studio', 'UI'],
+        en: { title: 'PROMPT BUILDER STUDIO', subtitle: 'Full Prompt Edition', badge: 'AI Systems', desc: 'Full-edition prompt engineering studio for generating bilingual application specifications.' },
+        ar: { title: 'استوديو الأوامر الكامل', subtitle: 'النسخة الكاملة', badge: 'أنظمة الذكاء', desc: 'النسخة الكاملة من استوديو هندسة الأوامر للنماذج اللغوية.' }
+      },
+      {
+        id: 'vitalwatch-ae',
+        featured: false,
+        category: 'ai',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIcGYGkC1g0jr-e8QeQ02N72FpnSHaRhVMAlfzrNq9LJZr3YqgwTE-THXsCqXB6vXJi9EQ5gwLVPbcw74_Ek3LkqPfOje2ZoXnzAsvG874h7XipotB8Q_d_lZ-8fFPdB-II5rcNLY0CGob4Fn7Wbf4QKgJgFwiY-54MBUnGFnDUhQYA3vYb47zlUiD5ctAGJw1ggbq-Df-RISY0X58Tvcm5wEIHPFiCdIknMWwF9uq_A3szc7-3J948NE',
+        file: 'Enterprise.html',
+        tech: ['Healthcare', 'A&E', 'Patient Telemetry'],
+        en: { title: 'VITALWATCH A&E', subtitle: 'UK Emergency Monitoring', badge: 'Healthcare', desc: 'Smart patient monitoring dashboard designed for Accident & Emergency hospital departments.' },
+        ar: { title: 'VITALWATCH A&E', subtitle: 'مراقبة الطوارئ الذكية', badge: 'رعاية صحية', desc: 'لوحة مراقبة ذكية للمرضى في أقسام الطوارئ.' }
+      },
+      {
+        id: 'triage-v7-pro',
+        featured: false,
+        category: 'ai',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCNaOloKQa0LGJc8m0l18OE4Z7R8kwYCghCxNEzYm6cWWI6cdh2UxcWlv-tKiUK5cgyQe2I3u32W7RvWogeIhHOmZ8Ay8LFd8FYZhe2jCFQW-CRhGTA2cSLVcuoCzQulvUGgmoahYy4IEq40eCQWdHY4QbVb4QuMPl0ntuL_VLQtTumMY4Z6NqvIhxruTDXModpyjTk5i1efhNGPndGxC5mMzC0RLXMpyIGQuVEedSfKEiIov2bBbWP',
+        file: 'IQ Enterprise.html',
+        tech: ['Triage', 'Healthcare', 'Enterprise'],
+        en: { title: 'TRIAGEIQ V7 PRO', subtitle: 'Emergency Command', badge: 'Healthcare', desc: 'Pro edition of TriageIQ emergency management with rapid severity scoring.' },
+        ar: { title: 'TRIAGEIQ V7 PRO', subtitle: 'نظام الطوارئ الاحترافي', badge: 'رعاية صحية', desc: 'الإصدار الاحترافي لفرز حالات الطوارئ وإدارة الأقسام الطبية.' }
+      },
+      {
+        id: 'triage-heath',
+        featured: false,
+        category: 'ai',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCNaOloKQa0LGJc8m0l18OE4Z7R8kwYCghCxNEzYm6cWWI6cdh2UxcWlv-tKiUK5cgyQe2I3u32W7RvWogeIhHOmZ8Ay8LFd8FYZhe2jCFQW-CRhGTA2cSLVcuoCzQulvUGgmoahYy4IEq40eCQWdHY4QbVb4QuMPl0ntuL_VLQtTumMY4Z6NqvIhxruTDXModpyjTk5i1efhNGPndGxC5mMzC0RLXMpyIGQuVEedSfKEiIov2bBbWP',
+        file: 'heath.html',
+        tech: ['Triage', 'Clinical', 'Dashboard'],
+        en: { title: 'TRIAGEIQ CLINICAL', subtitle: 'Smart Triage Platform', badge: 'Healthcare', desc: 'Clinical emergency triage interface for rapid patient intake and routing.' },
+        ar: { title: 'TRIAGEIQ السريري', subtitle: 'منصة تصنيف الطوارئ الذكية', badge: 'رعاية صحية', desc: 'واجهة سريرية لتصنيف وتوجيه مرضى الطوارئ.' }
+      },
+      {
+        id: 'koi-treating',
+        featured: false,
+        category: 'digital',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA44tFEmolz5CX3kRx-rzu3lnInBe9ZiZwQkSomk9auxjQmklkfbtSBgAzbajgi8-qbguNyITg-8d2QpuZs6nEibhlWBJeKlLv6X_b2V40jhiZxYXHHfx54EPelYOd5_XCC_CfXrEn0lT15xXPUMchE2TExvEDtobOoRbPD2_55srp1emVngP9bfcMadasBg1I0ASHVfVwIoBBgrJ4Nxx2jItBR6uflF6GdfaquVVVTyJNBMI5ILk8_FS5H',
+        file: 'blackbox-output-code.html',
+        tech: ['Aquaculture', 'Diagnostics', 'Web App'],
+        en: { title: 'KOI TREATING GUIDE', subtitle: 'Aquatic Health App', badge: 'Digital Tools', desc: 'Interactive diagnostic and water treatment guide for Koi fish pond care.' },
+        ar: { title: 'علاج أسماك الكوي', subtitle: 'دليل الرعاية المائية', badge: 'أدوات رقمية', desc: 'تطبيق تشخيص وعلاج أمراض أسماك الكوي وجودة المياه.' }
+      },
+      {
+        id: 'cad-full',
+        featured: false,
+        category: 'cad',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKg8iPx1Y0wdkB_ZGS7IBW2sPBcO4VO-iDCvW0P-1ZgIhP3MABGrosAFiulPZvkTA9Jsq6mRiyPuUIN_8EmeSvASWh78whfWVgEIzcl1dizB7Dp-B1wcU7SYPmL0HQxIzTLZ4A91dDNAiU6YjTZf3JLE_vYRyY19MqS2V10aJTT-MMEwiTUoAWIYX3z4dba6SCGXOKPoqWeDKxiDomPN8DFTXz6-kkN7uQEnw9UK6K7MirZE8g',
+        file: 'CAD.html',
+        tech: ['CAD', '2D/3D', 'Canvas'],
+        en: { title: 'CAD STUDIO FULL', subtitle: 'Precision Drafting', badge: 'CAD-CAM', desc: 'Full-featured browser CAD drafting and geometric modeling environment.' },
+        ar: { title: 'استوديو CAD الكامل', subtitle: 'الرسم الهندسي الدقيق', badge: 'CAD-CAM', desc: 'بيئة رسم ونمذجة هندسية متكاملة في المتصفح.' }
+      },
+      {
+        id: 'cam-31',
+        featured: false,
+        category: 'cad',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKg8iPx1Y0wdkB_ZGS7IBW2sPBcO4VO-iDCvW0P-1ZgIhP3MABGrosAFiulPZvkTA9Jsq6mRiyPuUIN_8EmeSvASWh78whfWVgEIzcl1dizB7Dp-B1wcU7SYPmL0HQxIzTLZ4A91dDNAiU6YjTZf3JLE_vYRyY19MqS2V10aJTT-MMEwiTUoAWIYX3z4dba6SCGXOKPoqWeDKxiDomPN8DFTXz6-kkN7uQEnw9UK6K7MirZE8g',
+        file: 'CAM31.html',
+        tech: ['CAM', 'G-Code', 'CNC'],
+        en: { title: 'CAM31 EDITION', subtitle: 'CNC Toolpath Studio', badge: 'CAD-CAM', desc: 'Fixed CAM31 manufacturing edition for CNC toolpath simulation and export.' },
+        ar: { title: 'إصدار CAM31', subtitle: 'محاكاة مسارات CNC', badge: 'CAD-CAM', desc: 'إصدار CAM31 لتوليد ومحاكاة مسارات التصنيع الآلي.' }
+      },
+      {
+        id: 'studio-pro-v32',
+        featured: false,
+        category: 'cad',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKg8iPx1Y0wdkB_ZGS7IBW2sPBcO4VO-iDCvW0P-1ZgIhP3MABGrosAFiulPZvkTA9Jsq6mRiyPuUIN_8EmeSvASWh78whfWVgEIzcl1dizB7Dp-B1wcU7SYPmL0HQxIzTLZ4A91dDNAiU6YjTZf3JLE_vYRyY19MqS2V10aJTT-MMEwiTUoAWIYX3z4dba6SCGXOKPoqWeDKxiDomPN8DFTXz6-kkN7uQEnw9UK6K7MirZE8g',
+        file: 'Studio_Pro_v32.html',
+        tech: ['CAD/CAM', 'v32', 'WebGL'],
+        en: { title: 'CAD/CAM STUDIO V32', subtitle: 'Next-Gen Manufacturing', badge: 'CAD-CAM', desc: 'Version 32 of CAD/CAM Studio Pro with enhanced part inspection tools.' },
+        ar: { title: 'CAD/CAM STUDIO V32', subtitle: 'الإصدار 32 المتطور', badge: 'CAD-CAM', desc: 'الإصدار 32 من استوديو التصميم والتصنيع المتقدم.' }
+      },
+      {
+        id: 'cad-connected',
+        featured: false,
+        category: 'cad',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKg8iPx1Y0wdkB_ZGS7IBW2sPBcO4VO-iDCvW0P-1ZgIhP3MABGrosAFiulPZvkTA9Jsq6mRiyPuUIN_8EmeSvASWh78whfWVgEIzcl1dizB7Dp-B1wcU7SYPmL0HQxIzTLZ4A91dDNAiU6YjTZf3JLE_vYRyY19MqS2V10aJTT-MMEwiTUoAWIYX3z4dba6SCGXOKPoqWeDKxiDomPN8DFTXz6-kkN7uQEnw9UK6K7MirZE8g',
+        file: 'lkj.html',
+        tech: ['CAD/CAM', 'Connected', 'JS'],
+        en: { title: 'CAD/CAM CONNECTED', subtitle: 'Linked CAD Workspace', badge: 'CAD-CAM', desc: 'Connected edition of CAD/CAM Studio for synchronized engineering workflows.' },
+        ar: { title: 'CAD/CAM المتصل', subtitle: 'بيئة عمل متصلة', badge: 'CAD-CAM', desc: 'النسخة المتصلة من استوديو التصميم الهندسي.' }
+      },
+      {
+        id: 'cad-oytr',
+        featured: false,
+        category: 'cad',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKg8iPx1Y0wdkB_ZGS7IBW2sPBcO4VO-iDCvW0P-1ZgIhP3MABGrosAFiulPZvkTA9Jsq6mRiyPuUIN_8EmeSvASWh78whfWVgEIzcl1dizB7Dp-B1wcU7SYPmL0HQxIzTLZ4A91dDNAiU6YjTZf3JLE_vYRyY19MqS2V10aJTT-MMEwiTUoAWIYX3z4dba6SCGXOKPoqWeDKxiDomPN8DFTXz6-kkN7uQEnw9UK6K7MirZE8g',
+        file: 'oytr.html',
+        tech: ['CAD/CAM', '3D Mesh', 'JS'],
+        en: { title: 'CAD/CAM PRO SUITE', subtitle: 'Extended Toolset', badge: 'CAD-CAM', desc: 'Extended CAD/CAM Studio Pro build with full mechanical assembly controls.' },
+        ar: { title: 'حزمة CAD/CAM PRO', subtitle: 'أدوات متقدمة', badge: 'CAD-CAM', desc: 'نسخة موسعة من استوديو التصميم والتصنيع الميكانيكي.' }
+      },
+      {
+        id: 'cad-ytg',
+        featured: false,
+        category: 'cad',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKg8iPx1Y0wdkB_ZGS7IBW2sPBcO4VO-iDCvW0P-1ZgIhP3MABGrosAFiulPZvkTA9Jsq6mRiyPuUIN_8EmeSvASWh78whfWVgEIzcl1dizB7Dp-B1wcU7SYPmL0HQxIzTLZ4A91dDNAiU6YjTZf3JLE_vYRyY19MqS2V10aJTT-MMEwiTUoAWIYX3z4dba6SCGXOKPoqWeDKxiDomPN8DFTXz6-kkN7uQEnw9UK6K7MirZE8g',
+        file: 'ytg.html',
+        tech: ['CAD/CAM', 'Modeling', 'JS'],
+        en: { title: 'CAD/CAM WORKBENCH', subtitle: 'Mechanical Workbench', badge: 'CAD-CAM', desc: 'Interactive mechanical CAD/CAM workbench for rapid prototyping.' },
+        ar: { title: 'منصة عمل CAD/CAM', subtitle: 'النمذجة السريعة', badge: 'CAD-CAM', desc: 'منصة عمل تفاعلية للتصميم الميكانيكي والنماذج الأولية.' }
+      },
+      {
+        id: 'axiom-single',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        file: 'AXIOM Engineering Suite - Single File Application.html',
+        tech: ['Single File', 'Engineering', 'JS'],
+        en: { title: 'AXIOM SINGLE-FILE APP', subtitle: 'Portable Engineering Suite', badge: 'Engineering', desc: 'Self-contained single-file edition of the AXIOM Engineering Suite.' },
+        ar: { title: 'تطبيق AXIOM المستقل', subtitle: 'نسخة الملف الواحد', badge: 'هندسي', desc: 'نسخة محمولة ومستقلة من حزمة AXIOM الهندسية.' }
+      },
+      {
+        id: 'axiom-site-1',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        file: 'axiom-engineering-site.html',
+        tech: ['Web Portal', 'Engineering', 'UI'],
+        en: { title: 'AXIOM PORTAL', subtitle: 'Building The Future', badge: 'Engineering', desc: 'Web portal showcasing AXIOM Engineering Suite modules and capabilities.' },
+        ar: { title: 'بوابة AXIOM الهندسية', subtitle: 'بناء المستقبل', badge: 'هندسي', desc: 'البوابة التعريفية لمنظومة AXIOM الهندسية.' }
+      },
+      {
+        id: 'axiom-site-2',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        file: 'axiom-engineering.html',
+        tech: ['Landing', 'Engineering', 'UI'],
+        en: { title: 'AXIOM OVERVIEW', subtitle: 'Engineering Showcase', badge: 'Engineering', desc: 'Overview page for AXIOM Engineering tools and digital workflows.' },
+        ar: { title: 'واجهة AXIOM الرئيسية', subtitle: 'عرض الحلول الهندسية', badge: 'هندسي', desc: 'صفحة العرض الرئيسية لأدوات AXIOM الهندسية.' }
+      },
+      {
+        id: 'axiom-site-3',
+        featured: false,
+        category: 'engineering',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCotWtYMIHCXZzBot2NyFDH4ZRI9cZ9oYNWZIAFHFoM1_NLw7SSfXka1uo08OpNTZgfYWigUFCXw_OCR2UgyRprGyjlZsR6TlR1_oSoWQUWX6y3xJQoz18DBjAuLohiD5XyiSNv-gIm2DL454beQobwHvxQecnWdSX4H4MYUK54lWv6-_mNYBCi7Q39A-khEd0ZrZOcB3j0J5Au9zcbJVRjeKVV4WNWLILCGUtqgFf-WE3J4UVfyME8zFQ',
+        file: 'axiom_engineering_site.html',
+        tech: ['Suite', 'Web', 'Engineering'],
+        en: { title: 'AXIOM WEB SUITE', subtitle: 'Engineering Platform', badge: 'Engineering', desc: 'Web-based platform interface for the AXIOM Engineering Suite.' },
+        ar: { title: 'منصة AXIOM للويب', subtitle: 'المنصة الهندسية', badge: 'هندسي', desc: 'واجهة الويب لمنصة AXIOM الهندسية.' }
+      }
+    ];
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const byCat = currentFilter === 'all' ? projects : projects.filter(p => p.category === currentFilter);
+      const visible = (currentFilter === 'all' && !showAllFiles) ? byCat.filter(p => p.featured) : byCat;
+
+      const toggleBtn = document.getElementById('toggleAllBtn');
+      const toggleLabel = document.getElementById('toggleAllLabel');
+      if (currentFilter === 'all') {
+        toggleBtn.classList.remove('hidden');
+        toggleLabel.textContent = showAllFiles ? i18n[currentLang].showFeaturedOnly : i18n[currentLang].showAllFiles;
+      } else {
+        toggleBtn.classList.add('hidden');
+      }
+
+      grid.innerHTML = visible.map(p => {
+        const copy = p[currentLang];
+        const openLabel = i18n[currentLang].openProject;
+        const liveUrl = `./${encodeURIComponent(p.file)}`;
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            onclick="openProjectModal('${p.id}')"
+            class="cursor-pointer h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-cyan transition-colors duration-state-change ease-state-change overflow-hidden flex flex-col justify-between p-gutter-sm gap-gutter-sm"
+          >
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded-sm overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface-container-lowest">
+                <img src="${p.img}" alt="${copy.title}" class="w-full h-36 object-cover" />
+              </div>
+              <header class="flex flex-col gap-gutter-xs px-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${copy.title}</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${copy.subtitle}</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between px-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">${copy.badge}</span>
+              <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">${openLabel}</span>
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleShowAll() {
+      showAllFiles = !showAllFiles;
+      renderProjects();
+    }
+
+    function filterByCategory(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const isActive = btn.dataset.filter === category;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          btn.classList.add('bg-light-secondary-container', 'dark:bg-dark-secondary-container', 'border-electric-cyan', 'text-light-on-surface', 'dark:text-dark-on-surface');
+        } else {
+          btn.classList.remove('bg-light-secondary-container', 'dark:bg-dark-secondary-container', 'border-electric-cyan', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          btn.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
         }
+      });
+      renderProjects();
+    }
 
-        // Create Project Card
-        function createProjectCard(project, index) {
-            const card = document.createElement('div');
-            card.className = 'project-card';
-            card.style.animationDelay = `${index * 0.1}s`;
-            card.innerHTML = `
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fas ${project.icon}"></i>
-                    </div>
-                    <span class="card-category">${getCategoryName(project.category)}</span>
-                    <h3 class="card-title">${project.title}</h3>
-                    <p class="card-description">${project.description}</p>
-                </div>
-                <div class="card-footer">
-                    <div class="tech-stack">
-                        ${project.tech.map(t => `<span class="tech-tag" title="${t}">${t[0]}</span>`).join('')}
-                    </div>
-                    <div class="card-action">
-                        <span>عرض المشروع</span>
-                        <i class="fas fa-arrow-left"></i>
-                    </div>
-                </div>
-            `;
-            
-            card.addEventListener('click', () => {
-                window.open(project.file, '_self');
-            });
-            
-            return card;
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langLabel').textContent = currentLang === 'en' ? 'AR | EN' : 'EN | AR';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
         }
+      });
+      renderProjects();
+    }
 
-        // Get Category Name
-        function getCategoryName(cat) {
-            const names = {
-                'engineering': 'هندسي',
-                'cad': 'CAD/CAM',
-                'simulation': 'محاكاة',
-                'nuclear': 'نووي',
-                'ai': 'ذكاء اصطناعي',
-                'enterprise': 'مؤسسي'
-            };
-            return names[cat] || cat;
-        }
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? 'dark_mode' : 'light_mode';
+    }
 
-        // Setup Filters
-        function setupFilters() {
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    buttons.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    renderProjects(btn.dataset.filter);
-                });
-            });
-        }
+    function openProjectModal(id) {
+      const project = projects.find(p => p.id === id);
+      if (!project) return;
+      const copy = project[currentLang];
+      document.getElementById('modalImg').src = project.img;
+      document.getElementById('modalImg').alt = copy.title;
+      document.getElementById('modalCategory').textContent = copy.badge;
+      document.getElementById('modalFile').textContent = project.file;
+      document.getElementById('modalTitle').textContent = copy.title;
+      document.getElementById('modalDesc').textContent = copy.desc;
+      document.getElementById('modalRepoLink').href = `./${encodeURIComponent(project.file)}`;
+      document.getElementById('modalTech').innerHTML = project.tech.map(t =>
+        `<span class="px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">${t}</span>`
+      ).join('');
+      document.getElementById('projectModal').classList.remove('hidden');
+    }
 
-        // Animate Stats
-        function animateStats() {
-            const stats = document.querySelectorAll('.stat-number');
-            stats.forEach(stat => {
-                const target = parseInt(stat.dataset.target);
-                const duration = 2000;
-                const increment = target / (duration / 16);
-                let current = 0;
-                
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        stat.textContent = target;
-                        clearInterval(timer);
-                    } else {
-                        stat.textContent = Math.floor(current);
-                    }
-                }, 16);
-            });
-        }
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+    }
 
-        // Setup Scroll Effects
-        function setupScrollEffects() {
-            const navbar = document.getElementById('navbar');
-            const scrollTop = document.getElementById('scrollTop');
-            
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 100) {
-                    navbar.style.padding = '1rem 5%';
-                    scrollTop.classList.add('visible');
-                } else {
-                    navbar.style.padding = '1.5rem 5%';
-                    scrollTop.classList.remove('visible');
-                }
-            });
-            
-            scrollTop.addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-            
-            // Smooth scroll for nav links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth' });
-                    }
-                });
-            });
-        }
+    function openAboutModal() {
+      document.getElementById('aboutModal').classList.remove('hidden');
+    }
 
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+    function closeAboutModal() {
+      document.getElementById('aboutModal').classList.add('hidden');
+    }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProjects();
+    });
+  </script>
 
-        // Observe cards
-        setTimeout(() => {
-            document.querySelectorAll('.project-card').forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                observer.observe(card);
-            });
-        }, 100);
 
-    </script>
-</body>
-</html>
+</body></html>
