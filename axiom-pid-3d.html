@@ -751,11 +751,14 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 // ─── DATA LOADING ──────────────────────────────────────────────────────────
 async function loadProcessData() {
-  try {
-    const resp = await fetch('http://localhost:3001/api/process');
-    processData = await resp.json();
-  } catch(e) {
-    // fallback to embedded data
+  if (location.hostname === 'localhost' && location.port === '3001') {
+    try {
+      const resp = await fetch('http://localhost:3001/api/process');
+      processData = await resp.json();
+    } catch(e) {
+      processData = getEmbeddedData();
+    }
+  } else {
     processData = getEmbeddedData();
   }
   updateStatusBar();

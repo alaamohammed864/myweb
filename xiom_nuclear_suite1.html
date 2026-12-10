@@ -1609,7 +1609,8 @@ let clipPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
 function toggleClip() {
   clippingEnabled = !clippingEnabled;
   renderer.clippingPlanes = clippingEnabled ? [clipPlane] : [];
-  document.getElementById('vb-clip').classList.toggle('active', clippingEnabled);
+  const clipBtn = document.getElementById('vb-clip');
+  if (clipBtn) clipBtn.classList.toggle('active', clippingEnabled);
 }
 
 function setView(v) {

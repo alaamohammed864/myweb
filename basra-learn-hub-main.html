@@ -1,27 +1,347 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
-
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-    <script type="module" crossorigin src="/basra-learn-hub/assets/index-BGKKofxp.js"></script>
-    <link rel="stylesheet" crossorigin href="/basra-learn-hub/assets/index-DoNDm0JD.css">
+    <title>Basra Learn Hub — مركز تعلم البصرة</title>
+    <meta name="description" content="منصة تعليمية تفاعلية مخصصة للطلبة والمهندسين في البصرة — دورات هندسة المواد، العمليات الصناعية، CAD/CAM، والذكاء الاصطناعي." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      body { font-family: 'Cairo', 'Space Grotesk', sans-serif; }
+      code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; text-align: left; }
+    </style>
   </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 font-bold text-lg">BLH</div>
+          <div>
+            <h1 id="brandTitle" class="text-lg font-extrabold text-white leading-tight">مركز تعلم البصرة</h1>
+            <p id="brandSub" class="text-xs text-slate-400">منصة هندسية ورقمية تفاعلية لطلبة ومهندسي البصرة</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs">
+            <span id="progressLabel" class="text-slate-400">التقدم العام:</span>
+            <span id="overallPct" class="font-bold text-emerald-400">0%</span>
+          </div>
+          <button id="langBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300 transition">EN / AR</button>
+        </div>
+      </div>
+    </header>
 
-  <body>
-    <div id="root"></div>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-5 flex flex-col gap-4">
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="tracksHeading" class="text-base font-bold text-white">المسارات التعليمية</h2>
+            <span id="courseCount" class="text-xs text-sky-400 font-semibold">5 مسارات</span>
+          </div>
+          <input id="searchInput" type="search" placeholder="ابحث عن دورة أو موضوع..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+          <div id="catFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="courseList" class="flex flex-col gap-3"></div>
+      </section>
+
+      <section class="lg:col-span-7">
+        <div id="workspace" class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col gap-5 sticky top-20"></div>
+      </section>
+    </main>
+
+    <script>
+      const i18n = {
+        ar: {
+          brandTitle: 'مركز تعلم البصرة',
+          brandSub: 'منصة هندسية ورقمية تفاعلية لطلبة ومهندسي البصرة',
+          progressLabel: 'التقدم العام:',
+          tracksHeading: 'المسارات التعليمية',
+          searchPlaceholder: 'ابحث عن دورة أو موضوع...',
+          all: 'الكل',
+          materials: 'هندسة المواد',
+          process: 'العمليات والطاقة',
+          cad: 'CAD/CAM',
+          ai: 'البرمجة والذكاء',
+          lessons: 'دروس المسار',
+          quiz: 'اختبار سريع',
+          markDone: 'تحديد الدرس كمكتمل',
+          completed: 'مكتمل ✓',
+          checkAnswer: 'تحقق من الإجابة',
+          correct: 'إجابة صحيحة! أحسنت.',
+          incorrect: 'إجابة غير دقيقة — راجع الملخص وحاول مجدداً.',
+          coursesUnit: 'مسارات'
+        },
+        en: {
+          brandTitle: 'Basra Learn Hub',
+          brandSub: 'Interactive Engineering & Digital Hub for Basra Students & Engineers',
+          progressLabel: 'Overall Progress:',
+          tracksHeading: 'Learning Tracks',
+          searchPlaceholder: 'Search courses or topics...',
+          all: 'All',
+          materials: 'Materials Eng',
+          process: 'Process & Power',
+          cad: 'CAD/CAM',
+          ai: 'Code & AI',
+          lessons: 'Track Lessons',
+          quiz: 'Quick Quiz',
+          markDone: 'Mark Lesson Complete',
+          completed: 'Completed ✓',
+          checkAnswer: 'Check Answer',
+          correct: 'Correct! Well done.',
+          incorrect: 'Not quite — review the summary and try again.',
+          coursesUnit: 'tracks'
+        }
+      };
+
+      const courses = [
+        {
+          id: 'mat-corrosion',
+          cat: 'materials',
+          level: 'Core',
+          ar: {
+            title: 'هندسة المواد وحماية المنشآت من التآكل',
+            desc: 'فهم آليات التآكل في خطوط النفط والمنشآت البحرية في البصرة، واختيار السبائك والحماية الكاثودية.',
+            lessons: [
+              { title: 'أنواع التآكل في البيئات النفطية (CO2 / H2S)', body: 'تتعرض أنابيب النقل في حقول البصرة لتآكل حامضي نتيجة غازي كبريتيد الهيدروجين وثاني أكسيد الكربون مع وجود الماء المالح. يُقاس معدل التآكل بوحدة mm/year ويُضبط عبر مثبطات التآكل وسبائك الكروم.', code: 'CR (mm/y) = (87.6 * W) / (D * A * T)' },
+              { title: 'الحماية الكاثودية (ICCP & Sacrificial Anodes)', body: 'يتم خفض جهد المعدن إلى منطقة الأمان (-850 mV مقابل قطب Cu/CuSO4) باستخدام أقطاب تضحية من المغنيسيوم أو الزنك أو تيار مسلّط.', code: 'E_protected <= -0.85 V (vs CSE)' },
+              { title: 'مخططات الأطوار واختيار الفولاذ المقاوم', body: 'توازن البنية المجهرية بين الفيريت والأوستنيت في Duplex Stainless Steel (2205) يمنح مقاومة عالية للتشقق الإجهادي الكلوريدي.', code: 'PREN = %Cr + 3.3(%Mo) + 16(%N) >= 34' }
+            ],
+            quiz: { q: 'ما القيمة القياسية لجهد الحماية الكاثودية للفولاذ الكربوني مقابل قطب Cu/CuSO4؟', opts: ['-0.85 V أو أكثر سالبية', '+0.50 V', '0.00 V'], ans: 0 }
+          },
+          en: {
+            title: 'Materials Engineering & Corrosion Control',
+            desc: 'Corrosion mechanisms in Basra oilfields & marine facilities, alloy selection (PREN), and cathodic protection.',
+            lessons: [
+              { title: 'Sweet & Sour Corrosion (CO2 / H2S)', body: 'Pipeline steels face carbonic acid and sulfide stress cracking in wet oil & gas streams. Corrosion rate is tracked in mm/year and mitigated via chemical inhibitors and CRA cladding.', code: 'CR (mm/y) = (87.6 * W) / (D * A * T)' },
+              { title: 'Cathodic Protection (ICCP & Sacrificial Anodes)', body: 'Polarizing buried carbon steel to -850 mV vs Cu/CuSO4 halts anodic dissolution using sacrificial Zn/Mg anodes or impressed current.', code: 'E_protected <= -0.85 V (vs CSE)' },
+              { title: 'Alloy Selection & PREN Index', body: 'Duplex 2205 balances austenite/ferrite phases for superior chloride pitting resistance in seawater cooling loops.', code: 'PREN = %Cr + 3.3(%Mo) + 16(%N) >= 34' }
+            ],
+            quiz: { q: 'What is the standard protection potential for carbon steel vs Cu/CuSO4?', opts: ['-0.85 V or more negative', '+0.50 V', '0.00 V'], ans: 0 }
+          }
+        },
+        {
+          id: 'pid-process',
+          cat: 'process',
+          level: 'Industrial',
+          ar: {
+            title: 'مخططات P&ID والتحكم بالعمليات الصناعية',
+            desc: 'قراءة رموز ISA 5.1، صمامات التحكم، وموازين الكتلة والطاقة في محطات العزل والتوليد المركب.',
+            lessons: [
+              { title: 'ترقيم المعدات والأجهزة وفق معيار ISA 5.1', body: 'الحرف الأول يحدد المتغير المقاس (P ضغط، T حرارة، F تدفق، L مستوى)، والحرف الثاني يحدد الوظيفة (T مرسل، I مبين، C متحكم، V صمام).', code: 'PT-101 -> Pressure Transmitter | FIC-204 -> Flow Indicating Controller' },
+              { title: 'حلقات التحكم المغلقة PID', body: 'يوازن متحكم PID بين الخطأ اللحظي (P) والتراكمي (I) ومعدل التغير (D) لتثبيت الضغط ومستوى السائل في الفواصل ثلاثية الأطوار.', code: 'u(t) = Kp*e(t) + Ki*integral(e) + Kd*(de/dt)' }
+            ],
+            quiz: { q: 'ماذا يشير الرمز FIC-102 في مخطط P&ID؟', opts: ['متحكم ومبين تدفق (Flow Indicating Controller)', 'مضخة طرد مركزي', 'صمام أمان حراري'], ans: 0 }
+          },
+          en: {
+            title: 'P&ID Schematics & Industrial Process Control',
+            desc: 'ISA 5.1 instrumentation tags, control valve sizing, and PID loops in oil & gas separators and power plants.',
+            lessons: [
+              { title: 'ISA 5.1 Tagging & Instrument Bubbles', body: 'The first letter denotes the measured variable (P, T, F, L) and subsequent letters denote function (T transmitter, I indicator, C controller, V valve).', code: 'PT-101 -> Pressure Transmitter | FIC-204 -> Flow Indicating Controller' },
+              { title: 'Closed-Loop PID Tuning', body: 'Proportional, Integral, and Derivative actions stabilize separator pressure and drum water level under load disturbances.', code: 'u(t) = Kp*e(t) + Ki*integral(e) + Kd*(de/dt)' }
+            ],
+            quiz: { q: 'What does tag FIC-102 represent on a P&ID?', opts: ['Flow Indicating Controller', 'Centrifugal Pump', 'Thermal Relief Valve'], ans: 0 }
+          }
+        },
+        {
+          id: 'cad-cam-cnc',
+          cat: 'cad',
+          level: 'Applied',
+          ar: {
+            title: 'التصميم الهندسي CAD وتوليد مسارات CNC',
+            desc: 'مبادئ النمذجة البارامترية، تصدير ملفات STL، وإعداد أوامر G-Code لماكينات التفريز والطباعة ثلاثية الأبعاد.',
+            lessons: [
+              { title: 'النمذجة الشبكية وتحليل الإجهاد Von Mises', body: 'قبل التصنيع يتم التحقق من معامل الأمان عبر مقارنة أقصى إجهاد Von Mises مع إجهاد الخضوع للمعدن.', code: 'Safety Factor (SF) = sigma_yield / sigma_vonMises >= 1.5' },
+              { title: 'أساسيات G-Code (G00 / G01 / M03)', body: 'G00 للحركة السريعة بدون قطع، G01 للقطع الخطي بمعدل تغذية محدد F، وM03 لتشغيل عمود الدوران.', code: 'G21 G90 G00 Z5.0\nG01 Z-2.0 F180\nG01 X45.0 Y20.0 F400' }
+            ],
+            quiz: { q: 'أي أمر G-Code يُستخدم للقطع الخطي بمعدل تغذية محدد؟', opts: ['G01', 'G00', 'M05'], ans: 0 }
+          },
+          en: {
+            title: 'CAD Modeling & CNC G-Code Toolpaths',
+            desc: 'Parametric modeling, STL mesh export, Von Mises stress checks, and CNC/3D printing G-code fundamentals.',
+            lessons: [
+              { title: 'Parametric Geometry & Factor of Safety', body: 'Verify structural integrity before machining by comparing peak Von Mises stress against material yield strength.', code: 'Safety Factor (SF) = sigma_yield / sigma_vonMises >= 1.5' },
+              { title: 'Core G-Code Motion Commands', body: 'G00 executes rapid positioning, G01 executes linear feed interpolation at rate F, and M03 starts spindle rotation.', code: 'G21 G90 G00 Z5.0\nG01 Z-2.0 F180\nG01 X45.0 Y20.0 F400' }
+            ],
+            quiz: { q: 'Which G-code command performs linear cutting feed?', opts: ['G01', 'G00', 'M05'], ans: 0 }
+          }
+        },
+        {
+          id: 'ccpp-thermo',
+          cat: 'process',
+          level: 'Energy',
+          ar: {
+            title: 'ديناميكا الحرارة لمحطات الدورة المركبة CCPP',
+            desc: 'الربط بين دورة برايتون الغازية ودورة رانكن البخارية عبر مرجل استرجاع الحرارة HRSG لرفع الكفاءة.',
+            lessons: [
+              { title: 'كفاءة الدورة المركبة (Brayton + Rankine)', body: 'استثمار حرارة عادم التوربين الغازي (~580°C) لتوليد بخار عالي الضغط يرفع الكفاءة الإجمالية من 38% إلى نحو 60%.', code: 'eta_CCPP = eta_GT + eta_ST * (1 - eta_GT)' },
+              { title: 'تحليل نقطة التقارب (Pinch Point) في HRSG', body: 'تقليل فرق الحرارة عند نقطة التقارب يحسن استخلاص الطاقة الحرارية ويزيد إنتاج التوربين البخاري.', code: 'DeltaT_pinch = T_gas_out - T_sat_water (~8-15 C)' }
+            ],
+            quiz: { q: 'ما وظيفة وحدة HRSG في محطة الدورة المركبة؟', opts: ['استرجاع حرارة عادم التوربين الغازي لتوليد البخار', 'تبريد زيت المحولات', 'تخزين الوقود السائل'], ans: 0 }
+          },
+          en: {
+            title: 'Combined Cycle Power Plant (CCPP) Thermodynamics',
+            desc: 'Coupling Brayton gas turbines with Rankine steam cycles via Heat Recovery Steam Generators (HRSG).',
+            lessons: [
+              { title: 'Combined Cycle Efficiency', body: 'Recovering ~580°C gas turbine exhaust in an HRSG raises overall thermal efficiency from ~38% to ~60%.', code: 'eta_CCPP = eta_GT + eta_ST * (1 - eta_GT)' },
+              { title: 'HRSG Pinch Point Analysis', body: 'Optimizing evaporator pinch temperature difference maximizes steam mass flow without excessive boiler surface area.', code: 'DeltaT_pinch = T_gas_out - T_sat_water (~8-15 C)' }
+            ],
+            quiz: { q: 'What is the primary role of an HRSG in a CCPP?', opts: ['Recover gas turbine exhaust heat to generate steam', 'Cool transformer oil', 'Store liquid fuel'], ans: 0 }
+          }
+        },
+        {
+          id: 'industrial-ai',
+          cat: 'ai',
+          level: 'Modern',
+          ar: {
+            title: 'الذكاء الاصطناعي في الصيانة التنبؤية والطبية',
+            desc: 'بناء نماذج التنبؤ بالأعطال، تحليل إشارات الاهتزازات والمؤشرات الحيوية NEWS2 برمجياً.',
+            lessons: [
+              { title: 'تحليل الاهتزازات وكشف الأعطال المبكر', body: 'تحويل إشارة الاهتزاز الزمنية باستخدام تحويل فورييه السريع FFT يكشف ترددات أعطال المحامل والاختلال قبل حدوث التوقف.', code: 'RMS = sqrt(mean(x^2)) | Peak_Freq = RPM / 60 * Order' },
+              { title: 'أنظمة التقييم السريري والإنذار المبكر', body: 'دمج قراءات SpO2 ومعدل النبض والحرارة ضمن خوارزميات معيارية لإطلاق تنبيهات أولوية فورية.', code: 'if (spo2 <= 91 || hr >= 131) alert("CRITICAL_P1");' }
+            ],
+            quiz: { q: 'أي خوارزمية تُستخدم لتحويل إشارة الاهتزاز من المجال الزمني إلى الترددي؟', opts: ['تحويل فورييه السريع (FFT)', 'فرز الفقاعة', 'تشفير AES'], ans: 0 }
+          },
+          en: {
+            title: 'Applied AI for Predictive Maintenance & Telemetry',
+            desc: 'Condition monitoring with FFT vibration spectra and real-time clinical early-warning scoring (NEWS2).',
+            lessons: [
+              { title: 'FFT Vibration Diagnostics', body: 'Transforming time-domain accelerometer signals into frequency spectra reveals bearing defects and unbalance harmonics early.', code: 'RMS = sqrt(mean(x^2)) | Peak_Freq = RPM / 60 * Order' },
+              { title: 'Real-Time Clinical Scoring Pipelines', body: 'Streaming SpO2, heart rate, and temperature into deterministic + ML risk classifiers triggers immediate escalation.', code: 'if (spo2 <= 91 || hr >= 131) alert("CRITICAL_P1");' }
+            ],
+            quiz: { q: 'Which transform converts time-domain vibration signals into frequency spectra?', opts: ['Fast Fourier Transform (FFT)', 'Bubble Sort', 'AES Encryption'], ans: 0 }
+          }
+        }
+      ];
+
+      let lang = 'ar';
+      let activeCat = 'all';
+      let searchQ = '';
+      let activeCourseId = courses[0].id;
+      let activeLessonIdx = 0;
+      let completed = {};
+      try { completed = JSON.parse(localStorage.getItem('blh_completed') || '{}'); } catch (e) {}
+
+      function totalLessonsCount() {
+        return courses.reduce((sum, c) => sum + c[lang].lessons.length, 0);
+      }
+      function completedCount() {
+        return Object.values(completed).filter(Boolean).length;
+      }
+
+      function render() {
+        const t = i18n[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('brandTitle').textContent = t.brandTitle;
+        document.getElementById('brandSub').textContent = t.brandSub;
+        document.getElementById('progressLabel').textContent = t.progressLabel;
+        document.getElementById('tracksHeading').textContent = t.tracksHeading;
+        document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+
+        const pct = Math.round((completedCount() / totalLessonsCount()) * 100);
+        document.getElementById('overallPct').textContent = pct + '%';
+
+        const cats = ['all', 'materials', 'process', 'cad', 'ai'];
+        document.getElementById('catFilters').innerHTML = cats.map(c => `
+          <button type="button" onclick="setCat('${c}')" class="px-3 py-1 rounded-full text-xs font-bold border transition ${activeCat === c ? 'bg-sky-500/20 border-sky-400 text-sky-300' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-600'}">${t[c]}</button>
+        `).join('');
+
+        const filtered = courses.filter(c => {
+          const matchCat = activeCat === 'all' || c.cat === activeCat;
+          const q = searchQ.trim().toLowerCase();
+          const copy = c[lang];
+          const matchQ = !q || copy.title.toLowerCase().includes(q) || copy.desc.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        document.getElementById('courseCount').textContent = `${filtered.length} ${t.coursesUnit}`;
+
+        document.getElementById('courseList').innerHTML = filtered.map(c => {
+          const copy = c[lang];
+          const doneInCourse = copy.lessons.filter((_, i) => completed[`${c.id}:${i}`]).length;
+          const isActive = c.id === activeCourseId;
+          return `
+            <button type="button" onclick="selectCourse('${c.id}')" class="w-full text-start p-4 rounded-2xl border transition ${isActive ? 'bg-slate-800/90 border-sky-500' : 'bg-slate-900 border-slate-800 hover:border-slate-700'}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold text-sky-400">${t[c.cat]} • ${c.level}</span>
+                <span class="text-xs text-emerald-400 font-semibold">${doneInCourse}/${copy.lessons.length}</span>
+              </div>
+              <div class="font-bold text-white text-sm mb-1">${copy.title}</div>
+              <div class="text-xs text-slate-400 line-clamp-2">${copy.desc}</div>
+            </button>
+          `;
+        }).join('');
+
+        const course = courses.find(c => c.id === activeCourseId) || courses[0];
+        const copy = course[lang];
+        if (activeLessonIdx >= copy.lessons.length) activeLessonIdx = 0;
+        const lesson = copy.lessons[activeLessonIdx];
+        const lessonKey = `${course.id}:${activeLessonIdx}`;
+        const isDone = !!completed[lessonKey];
+
+        document.getElementById('workspace').innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-bold text-amber-400">${t[course.cat]}</span>
+              <h2 class="text-xl font-extrabold text-white mt-0.5">${copy.title}</h2>
+              <p class="text-sm text-slate-400 mt-1">${copy.desc}</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-400 mb-2">${t.lessons}</div>
+            <div class="flex flex-wrap gap-2">
+              ${copy.lessons.map((l, idx) => {
+                const done = !!completed[`${course.id}:${idx}`];
+                return `<button type="button" onclick="selectLesson(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${idx === activeLessonIdx ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600'}">${done ? '✓ ' : ''}${idx + 1}. ${l.title}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col gap-3">
+            <h3 class="text-base font-bold text-sky-300">${lesson.title}</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">${lesson.body}</p>
+            <pre class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-emerald-300 overflow-x-auto">${lesson.code}</pre>
+            <div class="flex justify-end">
+              <button type="button" onclick="toggleLessonDone('${lessonKey}')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${isDone ? 'bg-emerald-600 text-white' : 'bg-sky-500 hover:bg-sky-400 text-slate-950'}">
+                ${isDone ? t.completed : t.markDone}
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col gap-3">
+            <div class="text-xs font-bold text-amber-400">${t.quiz}</div>
+            <div class="text-sm font-bold text-white">${copy.quiz.q}</div>
+            <div class="flex flex-col gap-2" id="quizOpts">
+              ${copy.quiz.opts.map((opt, idx) => `
+                <button type="button" onclick="answerQuiz(${idx})" class="w-full text-start px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 transition">${opt}</button>
+              `).join('')}
+            </div>
+            <div id="quizFeedback" class="text-xs font-bold hidden"></div>
+          </div>
+        `;
+      }
+
+      window.setCat = (c) => { activeCat = c; render(); };
+      window.selectCourse = (id) => { activeCourseId = id; activeLessonIdx = 0; render(); };
+      window.selectLesson = (idx) => { activeLessonIdx = idx; render(); };
+      window.toggleLessonDone = (key) => {
+        completed[key] = !completed[key];
+        try { localStorage.setItem('blh_completed', JSON.stringify(completed)); } catch (e) {}
+        render();
+      };
+      window.answerQuiz = (idx) => {
+        const course = courses.find(c => c.id === activeCourseId) || courses[0];
+        const ok = idx === course[lang].quiz.ans;
+        const fb = document.getElementById('quizFeedback');
+        fb.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+        fb.classList.add(ok ? 'text-emerald-400' : 'text-rose-400');
+        fb.textContent = ok ? i18n[lang].correct : i18n[lang].incorrect;
+      };
+
+      document.getElementById('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; render(); };
+      document.getElementById('searchInput').oninput = (e) => { searchQ = e.target.value; render(); };
+      render();
+    </script>
   </body>
 </html>

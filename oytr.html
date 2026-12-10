@@ -3202,7 +3202,8 @@ ENGINEERING EXPERTISE: mechanical engineering, tolerances, materials, stress ana
 
     function toggleSnap() {
         snapEnabled = !snapEnabled;
-        $('snapBtn').classList.toggle('active', snapEnabled);
+        const snapBtn = $('snapBtn');
+        if (snapBtn) snapBtn.classList.toggle('active', snapEnabled);
         showToast(`Snap ${snapEnabled ? 'ON (' + snapValue + ')' : 'OFF'}`, 'info');
     }
 
@@ -3291,6 +3292,13 @@ ENGINEERING EXPERTISE: mechanical engineering, tolerances, materials, stress ana
         $('moveTool').onclick = () => setTool('move');
         $('rotateTool').onclick = () => setTool('rotate');
         $('scaleTool').onclick = () => setTool('scale');
+        if ($('undoBtn')) $('undoBtn').onclick = undo;
+        if ($('redoBtn')) $('redoBtn').onclick = redo;
+        if ($('analyzeBtn')) $('analyzeBtn').onclick = runAnalysis;
+        if ($('measureBtn')) $('measureBtn').onclick = () => {
+            if (S.selected) showObjectMeasurements(S.selected);
+            else showToast('Select an object first to inspect measurements', 'info');
+        };
 
         // Add object dropdown
         $('addObjBtn').onclick = (e) => { e.stopPropagation(); $('addDropdown').classList.toggle('open'); };
@@ -3306,7 +3314,8 @@ ENGINEERING EXPERTISE: mechanical engineering, tolerances, materials, stress ana
         });
 
         // CAM panel
-        $('camBtn').onclick = () => $('camPanel').classList.toggle('open');
+        const camBtnEl = $('camToggleBtn') || $('camBtn');
+        if (camBtnEl) camBtnEl.onclick = () => $('camPanel').classList.toggle('open');
         $('camCloseBtn').onclick = () => $('camPanel').classList.remove('open');
         document.querySelectorAll('.cam-mode-btn').forEach(btn => {
             btn.onclick = () => {

@@ -882,10 +882,9 @@
             document.getElementById('courseViewer').style.display = 'block';
             
             // Load video
-            document.getElementById('videoPlaceholder').innerHTML = `
-                <iframe width="100%" height="100%" src="${currentCourse.video}" 
-                        frameborder="0" allowfullscreen></iframe>
-            `;
+            document.getElementById('videoPlaceholder').innerHTML = currentCourse.video
+                ? `<iframe width="100%" height="100%" src="${currentCourse.video}" frameborder="0" allowfullscreen></iframe>`
+                : `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#e2e8f0;background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:12px;"><div style="font-size:2.5rem;margin-bottom:10px;">🎓</div><div style="font-size:1.1rem;font-weight:700;margin-bottom:6px;">${currentCourse.title}</div><div style="font-size:0.9rem;opacity:0.85;">اختر درساً من القائمة للمتابعة وحل الاختبار</div></div>`;
             
             // Load lessons
             loadLessons();

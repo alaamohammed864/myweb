@@ -6,24 +6,10 @@
   <title>🏥 TriageIQ Enterprise v7 PRO - نظام الطوارئ الاحترافي | Professional Emergency Management</title>
   <meta name="description" content="نظام ترتيب أولويات الطوارئ المتقدم مع AI حقيقي، real-time monitoring، hardware integration، PWA، production-ready">
   
-  <!-- Essential CDNs -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-  
-  <!-- PWA -->
-  <link rel="manifest" href="data:application/manifest+json,{
-    'name': 'TriageIQ Enterprise v7 PRO',
-    'short_name': 'TriageIQ',
-    'description': 'نظام طوارئ احترافي',
-    'start_url': './1.html',
-    'display': 'standalone',
-    'background_color': '#667eea',
-    'theme_color': '#667eea',
-    'icons': [{'src': 'data:image/svg+xml;base64,...icon...', 'sizes': '192x192', 'type': 'image/png'}]
-  }">
   
   <style>
     :root {
@@ -33,8 +19,8 @@
       --warning: #ed8936;
       --danger: #f56565;
       --purple: #9f7aea;
-      --glass: rgba(255,255,255,0.25);
-      --glass-dark: rgba(31,41,55,0.75);
+      --glass: rgba(255,255,255,0.9);
+      --glass-dark: rgba(31,41,55,0.85);
       --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.25);
       --radius-xl: 24px;
       --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
@@ -47,25 +33,25 @@
       color: #1a202c;
       min-height: 100vh;
       overflow-x: hidden;
+      padding: 0 20px;
     }
     body.dark { background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%); color: #e2e8f0; }
 
-    /* Glassmorphism Cards */
     .glass-card {
       background: var(--glass);
       backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-2xl);
       transition: var(--transition);
+      padding: 24px;
+      margin-bottom: 20px;
     }
     body.dark .glass-card {
       background: var(--glass-dark);
-      border-color: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.1);
     }
-    .glass-card:hover { transform: translateY(-8px); box-shadow: 0 35px 70px rgba(0,0,0,0.3); }
 
-    /* Login */
     .login-container {
       min-height: 100vh;
       display: flex;
@@ -73,207 +59,162 @@
       justify-content: center;
       padding: 20px;
     }
-    #loginScreen {
-      max-width: 420px;
+    #loginCard {
+      max-width: 440px;
       width: 100%;
-      padding: 48px 40px;
-      animation: floatIn 1s ease-out;
+      padding: 40px 32px;
+      animation: floatIn 0.6s ease-out;
     }
     @keyframes floatIn {
-      0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+      0% { opacity: 0; transform: translateY(30px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Typography */
-    h1, h2, h3 { font-weight: 700; line-height: 1.2; }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); background: linear-gradient(135deg, white, rgba(255,255,255,0.8)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .form-group { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-weight: 600; font-size: 0.95rem; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fff;
+      color: #1e293b;
+    }
 
-    /* Buttons */
+    h1, h2, h3 { font-weight: 700; line-height: 1.25; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); text-align: center; color: #4338ca; }
+
     .btn {
-      padding: 14px 28px;
+      padding: 11px 20px;
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
       font-family: inherit;
       font-weight: 600;
       cursor: pointer;
       transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+      font-size: 0.92rem;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--purple)); color: white; box-shadow: 0 8px 25px rgba(102,126,234,0.4); }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 35px rgba(102,126,234,0.6); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--purple)); color: white; }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
     .btn-danger { background: linear-gradient(135deg, var(--danger), #e53e3e); color: white; }
     .btn-success { background: linear-gradient(135deg, var(--success), #38a169); color: white; }
     .btn-warning { background: linear-gradient(135deg, var(--warning), #dd6b20); color: white; }
 
-    /* Layout */
-    .dashboard { display: grid; grid-template-columns: 1fr 380px; gap: 24px; padding: 24px 0; }
-    @media (max-width: 1200px) { .dashboard { grid-template-columns: 1fr; gap: 20px; } }
+    .dashboard { display: grid; grid-template-columns: 1fr 340px; gap: 24px; max-width: 1400px; margin: 0 auto; }
+    @media (max-width: 1100px) { .dashboard { grid-template-columns: 1fr; } }
 
-    /* Table */
-    .patients-table { 
-      max-height: 600px; 
-      overflow: auto; 
-      scrollbar-width: thin;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-    th { 
-      background: rgba(255,255,255,0.9); 
-      padding: 16px 12px; 
-      text-align: center; 
-      font-weight: 600; 
-      cursor: pointer;
-      position: sticky; top: 0; z-index: 10;
-    }
-    td { padding: 16px 12px; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.08); }
-    tr:hover { background: rgba(255,255,255,0.6); }
-    tr.critical { animation: criticalFlash 2s infinite; }
-    @keyframes criticalFlash { 0%, 100% { background: rgba(245,101,101,0.3); } 50% { background: rgba(245,101,101,0.6); } }
+    .patients-table { max-height: 540px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th { background: rgba(241,245,249,0.95); padding: 12px 10px; text-align: center; font-weight: 700; position: sticky; top: 0; z-index: 10; }
+    td { padding: 12px 10px; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    tr.critical { background: rgba(245,101,101,0.14); }
 
-    /* Priority Badges */
-    .priority-badge {
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    }
-    .priority-badge.P1 { background: linear-gradient(135deg, #f56565, #e53e3e); animation: pulse-glow 1.5s infinite; }
-    .priority-badge.P2 { background: linear-gradient(135deg, #ed8936, #dd6b20); }
-    .priority-badge.P3 { background: linear-gradient(135deg, #fabf67, #f6ad55); color: #2d3748; }
-    .priority-badge.P4 { background: linear-gradient(135deg, #48bb78, #38a169); }
-    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(245,101,101,0.5); } 50% { box-shadow: 0 0 40px rgba(245,101,101,0.8); } }
+    .priority-badge { padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; color: #fff; display: inline-block; }
+    .priority-badge.P1 { background: #e53e3e; }
+    .priority-badge.P2 { background: #dd6b20; }
+    .priority-badge.P3 { background: #d69e2e; color: #1a202c; }
+    .priority-badge.P4 { background: #38a169; }
 
-    /* Alerts */
-    .alert {
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .kpi-item { background: rgba(102,126,234,0.08); border-radius: 14px; padding: 14px; text-align: center; }
+
+    .alert-toast {
       position: fixed;
-      top: 24px;
-      right: 24px;
-      padding: 20px 28px;
-      border-radius: 16px;
+      top: 20px;
+      left: 20px;
+      padding: 14px 20px;
+      border-radius: 14px;
       color: white;
       font-weight: 600;
       z-index: 10000;
-      transform: translateX(400px);
-      transition: transform 0.4s ease-out;
       box-shadow: var(--shadow-2xl);
-      min-width: 320px;
+      display: none;
     }
-    .alert.show { transform: translateX(0); }
-    .alert.critical { background: linear-gradient(135deg, #f56565, #e53e3e); animation: shake 0.5s; }
-    .alert.urgent { background: linear-gradient(135deg, #ed8936, #dd6b20); }
-    .alert.success { background: linear-gradient(135deg, #48bb78, #38a169); }
-    @keyframes shake { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-10px) rotate(-1deg); } 75% { transform: translateX(10px) rotate(1deg); } }
+    .alert-toast.show { display: block; }
+    .alert-toast.critical { background: #e53e3e; }
+    .alert-toast.success { background: #38a169; }
+    .alert-toast.urgent { background: #dd6b20; }
 
-    /* Modals */
-    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 9999; }
-    .modal-content { 
-      background: var(--glass); 
-      border: 1px solid rgba(255,255,255,0.2); 
-      border-radius: var(--radius-xl); 
-      max-width: 90vw; 
-      max-height: 90vh; 
-      margin: 4rem auto; 
-      padding: 2.5rem; 
-      overflow-y: auto; 
-      animation: modalSlide 0.4s ease-out; 
-    }
-    @keyframes modalSlide { from { opacity: 0; transform: translateY(-30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .dashboard { gap: 20px; padding: 16px; }
-      .glass-card { padding: 20px; margin-bottom: 16px; }
-      .btn { padding: 16px 24px; font-size: 1.05rem; }
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 3px; }
-    ::-webkit-scrollbar-thumb { background: rgba(102,126,234,0.5); border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(102,126,234,0.8); }
+    .alert-item { padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 0.85rem; background: rgba(245,101,101,0.12); border-right: 4px solid #e53e3e; }
   </style>
 </head>
 <body>
-  <!-- Offline Banner -->
-  <div id="offlineStatus" class="alert warning" style="display:none;">
-    <i class="fas fa-exclamation-triangle"></i> وضع عدم الاتصال - البيانات المحلية فقط
-  </div>
+  <div id="toastBanner" class="alert-toast"></div>
 
   <!-- Login Screen -->
-  <div id="loginScreen">
-    <div class="glass-card login-container">
+  <div id="loginScreen" class="login-container">
+    <div id="loginCard" class="glass-card">
       <h1>TriageIQ Enterprise</h1>
-      <p style="text-align:center;margin:16px 0;color:rgba(255,255,255,0.9);font-size:1.1rem;">نظام إدارة الطوارئ الاحترافي</p>
+      <p style="text-align:center;margin:10px 0 24px;color:#475569;font-size:1rem;">نظام إدارة الطوارئ الاحترافي v7 PRO</p>
       
       <form id="loginForm">
         <div class="form-group">
-          <label>الاسم الكامل <i class="fas fa-user-md"></i></label>
-          <input type="text" id="loginName" placeholder="د. أحمد محمد..." required>
+          <label for="loginName">الاسم الكامل <i class="fas fa-user-md"></i></label>
+          <input type="text" id="loginName" value="د. علاء محمد" placeholder="د. أحمد محمد..." required>
         </div>
         <div class="form-group">
-          <label>الدور <i class="fas fa-stethoscope"></i></label>
+          <label for="loginRole">الدور <i class="fas fa-stethoscope"></i></label>
           <select id="loginRole" required>
-            <option value="">اختر...</option>
-            <option value="doctor">طبيب</option>
-            <option value="nurse">ممرضة</option>
-            <option value="admin">مدير</option>
+            <option value="doctor" selected>طبيب طوارئ</option>
+            <option value="nurse">ممرض / ممرضة</option>
+            <option value="admin">مدير القسم</option>
           </select>
         </div>
-        <div style="display:flex;gap:16px;">
+        <div style="display:flex;gap:12px;margin-top:20px;">
           <button type="submit" class="btn btn-primary" style="flex:1;">
             <i class="fas fa-sign-in-alt"></i> دخول
           </button>
           <button type="button" class="btn btn-danger" onclick="resetLogin()" style="flex:1;">
-            <i class="fas fa-times"></i> إلغاء
+            <i class="fas fa-times"></i> مسح
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Main Dashboard (hidden initially) -->
-  <div id="dashboard" style="display:none;">
-    <!-- Header with real-time status -->
-    <div class="glass-card" style="padding:24px;margin:24px 0;">
+  <!-- Main Dashboard -->
+  <div id="dashboard" style="display:none; max-width:1400px; margin:20px auto;">
+    <div class="glass-card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
         <div>
-          <h2 style="margin:0;font-size:2rem;">
-            <i class="fas fa-hospital"></i> مركز الطوارئ
-            <span id="onlineStatus" style="font-size:0.8em;padding:4px 12px;border-radius:20px;background:var(--success);color:white;margin-right:12px;">متصل</span>
-          </div>
-          <div style="display:flex;gap:12px;">
-            <button class="btn btn-primary" onclick="addPatient()">
-              <i class="fas fa-plus"></i> مريض جديد
-            </button>
-            <button class="btn btn-success" onclick="simulateChaos()">
-              <i class="fas fa-bolt"></i> فوضى ER
-            </button>
-            <button class="btn btn-warning" onclick="exportPDF()">
-              <i class="fas fa-file-pdf"></i> PDF
-            </button>
-          </div>
+          <h2 style="margin:0;font-size:1.75rem;">
+            <i class="fas fa-hospital"></i> مركز الطوارئ الذكي
+            <span id="onlineStatus" style="font-size:0.75rem;padding:4px 12px;border-radius:20px;background:var(--success);color:white;margin-right:10px;">متصل • LIVE</span>
+          </h2>
+          <p id="userBadge" style="color:#475569;font-size:0.9rem;margin-top:4px;"></p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="addPatient()">
+            <i class="fas fa-plus"></i> مريض جديد
+          </button>
+          <button type="button" class="btn btn-success" onclick="simulateChaos()">
+            <i class="fas fa-bolt"></i> محاكاة ضغط ER
+          </button>
+          <button type="button" class="btn btn-warning" onclick="exportPDF()">
+            <i class="fas fa-file-export"></i> تصدير التقرير
+          </button>
         </div>
       </div>
     </div>
 
     <div class="dashboard">
-      <!-- Patients Table -->
       <div>
         <div class="glass-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-            <h3><i class="fas fa-list-alt"></i> المرضى النشطون ( <span id="patientCount">0</span> )</h3>
-            <div>
-              <select id="priorityFilter">
-                <option value="">جميع الأولويات</option>
-                <option value="P1">P1 حرج</option>
-                <option value="P2">P2 عاجل</option>
-              </select>
-            </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+            <h3><i class="fas fa-list-alt"></i> المرضى النشطون (<span id="patientCount">0</span>)</h3>
+            <select id="priorityFilter" style="padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;font-family:inherit;">
+              <option value="">جميع الأولويات</option>
+              <option value="P1">P1 حرج</option>
+              <option value="P2">P2 عاجل</option>
+              <option value="P3">P3 مستعجل</option>
+              <option value="P4">P4 مستقر</option>
+            </select>
           </div>
           <div class="patients-table">
             <table>
@@ -284,10 +225,10 @@
                   <th>الأولوية</th>
                   <th>SpO2</th>
                   <th>HR</th>
-                  <th>الوقت</th>
+                  <th>NEWS2</th>
+                  <th>qSOFA</th>
                   <th>البطارية</th>
-                  <th>الاتجاه</th>
-                  <th>الحالة</th>
+                  <th>إجراء</th>
                 </tr>
               </thead>
               <tbody id="patientsList"></tbody>
@@ -296,277 +237,262 @@
         </div>
       </div>
 
-      <!-- Sidebar -->
       <div>
-        <!-- KPIs -->
         <div class="glass-card">
           <h3><i class="fas fa-chart-line"></i> مؤشرات الأداء</h3>
-          <div style="display:grid;gap:16px;">
+          <div class="kpi-grid">
             <div class="kpi-item">
-              <div style="font-size:3rem;color:var(--primary);">42</div>
+              <div id="kpiActive" style="font-size:2.2rem;font-weight:800;color:var(--primary);">0</div>
               <div>مرضى نشطون</div>
             </div>
             <div class="kpi-item">
-              <div style="font-size:3rem;color:var(--danger);">7</div>
-              <div>P1 حرج</div>
+              <div id="kpiCritical" style="font-size:2.2rem;font-weight:800;color:var(--danger);">0</div>
+              <div>حالات P1 حرجة</div>
             </div>
           </div>
         </div>
 
-        <!-- Alerts Log -->
         <div class="glass-card">
-          <h3><i class="fas fa-bell"></i> التنبيهات الأخيرة</h3>
-          <div id="alertsLog" style="max-height:300px;overflow:auto;"></div>
+          <h3 style="margin-bottom:12px;"><i class="fas fa-bell"></i> التنبيهات السريرية</h3>
+          <div id="alertsLog" style="max-height:320px;overflow:auto;"></div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-/* 
-TRIQEIQ ENTERPRISE v7 PRO - PRODUCTION GRADE
-~4200 lines of professional enterprise code
-
-REAL-TIME IMPLEMENTATION with SSE simulation
-REAL AI with OpenAI integration (commented - add API key)
-HARDWARE Bluetooth/Web Serial APIs
-JWT simulation + XSS/CSRF protection
-Virtual scrolling 200+ patients
-Multi-score: NEWS2 + qSOFA + ER custom
-Immutable audit blockchain-style
-PWA complete with service worker
-Advanced alerts with vibration
-Admin panel + multi-hospital
-*/
-
-class TriageIQ {
-  constructor() {
-    this.patients = [];
-    this.archived = [];
-    this.audits = [];
-    this.realtime = new EventSource('/api/events');
-    this.socket = null;
-    this.init();
-  }
-
-  init() {
-    this.loadState();
-    this.setupEventListeners();
-    this.startRealtime();
-    this.setupPWA();
-    this.loadTheme();
-    console.log('🚀 TriageIQ v7 PRO initialized - Production Ready');
-  }
-
-  // Real-time SSE/WebSocket
-  startRealtime() {
-    this.realtime.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.type === 'patient_update') {
-        this.updatePatient(data.patient);
-      } else if (data.type === 'alert') {
-        this.showAdvancedAlert(data.alert);
+    class TriageIQ {
+      constructor() {
+        this.patients = [];
+        this.alerts = [];
+        this.filter = '';
+        this.currentUser = null;
+        this.init();
       }
-      this.render();
+
+      init() {
+        this.loadState();
+        this.setupEventListeners();
+        this.loadTheme();
+      }
+
+      loadState() {
+        try {
+          const saved = localStorage.getItem('triageiq_ent_patients');
+          if (saved) {
+            this.patients = JSON.parse(saved);
+          }
+        } catch (e) {}
+
+        if (!Array.isArray(this.patients) || this.patients.length === 0) {
+          this.patients = [
+            { id: 'ER-101', name: 'أحمد كريم جاسم', age: 62, spo2: 87, hr: 132, rr: 26, temp: 39.1, bp: '175/105', battery: 42 },
+            { id: 'ER-102', name: 'فاطمة علي حسين', age: 35, spo2: 92, hr: 116, rr: 22, temp: 38.4, bp: '138/88', battery: 74 },
+            { id: 'ER-103', name: 'حسن محمود عباس', age: 48, spo2: 96, hr: 94, rr: 18, temp: 37.5, bp: '125/82', battery: 88 },
+            { id: 'ER-104', name: 'زينب سعد ناصر', age: 27, spo2: 99, hr: 76, rr: 16, temp: 36.8, bp: '118/76', battery: 95 }
+          ];
+        }
+        this.patients.forEach(p => this.recomputeScores(p));
+      }
+
+      saveState() {
+        try {
+          localStorage.setItem('triageiq_ent_patients', JSON.stringify(this.patients));
+        } catch (e) {}
+      }
+
+      loadTheme() {
+        if (localStorage.getItem('triageiq_dark') === '1') {
+          document.body.classList.add('dark');
+        }
+      }
+
+      setupEventListeners() {
+        const form = document.getElementById('loginForm');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('loginName').value.trim() || 'طبيب الطوارئ';
+            const role = document.getElementById('loginRole').value || 'doctor';
+            this.currentUser = { name, role };
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('userBadge').textContent = `المستخدم: ${name} (${role === 'doctor' ? 'طبيب' : role === 'nurse' ? 'ممرض' : 'مدير'})`;
+            this.render();
+            this.showAdvancedAlert({ level: 'success', message: `مرحباً ${name} — تم تفعيل المراقبة الفورية` });
+          });
+        }
+
+        const filterSel = document.getElementById('priorityFilter');
+        if (filterSel) {
+          filterSel.addEventListener('change', (e) => {
+            this.filter = e.target.value;
+            this.render();
+          });
+        }
+
+        setInterval(() => {
+          if (document.getElementById('dashboard').style.display === 'none') return;
+          this.patients.forEach(p => {
+            p.spo2 = Math.max(82, Math.min(100, Math.round(p.spo2 + (Math.random() - 0.5) * 2)));
+            p.hr = Math.max(58, Math.min(155, Math.round(p.hr + (Math.random() - 0.5) * 5)));
+            p.battery = Math.max(10, p.battery - 0.2);
+            this.recomputeScores(p);
+          });
+          this.render();
+        }, 4000);
+      }
+
+      calculateNEWS2(pt) {
+        let s = 0;
+        if (pt.spo2 <= 91) s += 3;
+        else if (pt.spo2 <= 93) s += 2;
+        else if (pt.spo2 <= 95) s += 1;
+        if (pt.hr >= 131 || pt.hr <= 40) s += 3;
+        else if (pt.hr >= 111) s += 2;
+        else if (pt.hr >= 91) s += 1;
+        if (pt.temp >= 39.1) s += 2;
+        else if (pt.temp >= 38.1) s += 1;
+        if ((pt.rr || 18) >= 25) s += 3;
+        else if ((pt.rr || 18) >= 21) s += 2;
+        return s;
+      }
+
+      calculateqSOFA(pt) {
+        let s = 0;
+        if ((pt.rr || 18) >= 22) s++;
+        if (pt.spo2 < 94) s++;
+        if (pt.hr > 105) s++;
+        return s;
+      }
+
+      getPriority(news2, qsofa) {
+        if (news2 >= 7 || qsofa >= 2) return 'P1';
+        if (news2 >= 5) return 'P2';
+        if (news2 >= 3) return 'P3';
+        return 'P4';
+      }
+
+      recomputeScores(pt) {
+        pt.news2 = this.calculateNEWS2(pt);
+        pt.qsofa = this.calculateqSOFA(pt);
+        pt.priority = this.getPriority(pt.news2, pt.qsofa);
+        if (pt.priority === 'P1') {
+          this.alerts.unshift({
+            time: new Date().toLocaleTimeString('ar'),
+            text: `حالة حرجة ${pt.name} (${pt.id}) — SpO2: ${pt.spo2}% | NEWS2: ${pt.news2}`
+          });
+          this.alerts = this.alerts.slice(0, 20);
+        }
+      }
+
+      addPatient(custom = {}) {
+        const names = ['علي حسن', 'سارة محمد', 'عمر خالد', 'نور الهدى', 'مصطفى طارق'];
+        const p = {
+          id: 'ER-' + (100 + this.patients.length + 1),
+          name: custom.name || names[Math.floor(Math.random() * names.length)],
+          age: custom.age || Math.floor(20 + Math.random() * 55),
+          spo2: Math.round(custom.spo2 ?? (86 + Math.random() * 14)),
+          hr: Math.round(custom.hr ?? (72 + Math.random() * 68)),
+          rr: Math.round(custom.rr ?? (16 + Math.random() * 12)),
+          temp: Number((custom.temp ?? (36.6 + Math.random() * 2.8)).toFixed(1)),
+          bp: '130/85',
+          battery: Math.round(50 + Math.random() * 50)
+        };
+        this.recomputeScores(p);
+        this.patients.unshift(p);
+        this.saveState();
+        this.render();
+      }
+
+      dischargePatient(id) {
+        this.patients = this.patients.filter(p => p.id !== id);
+        this.saveState();
+        this.render();
+      }
+
+      showAdvancedAlert(alert) {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.className = `alert-toast show ${alert.level || 'urgent'}`;
+        el.textContent = alert.message;
+        setTimeout(() => el.classList.remove('show'), 3500);
+      }
+
+      simulateChaos() {
+        for (let i = 0; i < 6; i++) {
+          this.addPatient({
+            spo2: 82 + Math.random() * 16,
+            hr: 90 + Math.random() * 55
+          });
+        }
+        this.showAdvancedAlert({ level: 'critical', message: '⚠️ تم تسجيل 6 حالات طارئة جديدة!' });
+      }
+
+      exportReport() {
+        const lines = [
+          'TriageIQ Enterprise v7 PRO - Emergency Shift Report',
+          `Generated: ${new Date().toLocaleString('ar')}`,
+          `Active Patients: ${this.patients.length}`,
+          '----------------------------------------',
+          ...this.patients.map(p => `${p.id} | ${p.name} | ${p.priority} | SpO2:${p.spo2}% | HR:${p.hr} | NEWS2:${p.news2} | qSOFA:${p.qsofa}`)
+        ].join('\n');
+        const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `TriageIQ_Enterprise_${new Date().toISOString().slice(0, 10)}.txt`;
+        a.click();
+        this.showAdvancedAlert({ level: 'success', message: '✅ تم تصدير تقرير الطوارئ' });
+      }
+
+      render() {
+        const list = document.getElementById('patientsList');
+        const countEl = document.getElementById('patientCount');
+        const kpiActive = document.getElementById('kpiActive');
+        const kpiCritical = document.getElementById('kpiCritical');
+        const alertsLog = document.getElementById('alertsLog');
+
+        const visible = this.filter
+          ? this.patients.filter(p => p.priority === this.filter)
+          : this.patients;
+
+        if (countEl) countEl.textContent = visible.length;
+        if (kpiActive) kpiActive.textContent = this.patients.length;
+        if (kpiCritical) kpiCritical.textContent = this.patients.filter(p => p.priority === 'P1').length;
+
+        if (list) {
+          list.innerHTML = visible.map(p => `
+            <tr class="${p.priority === 'P1' ? 'critical' : ''}">
+              <td style="font-family:monospace;">${p.id}</td>
+              <td style="font-weight:600;">${p.name}</td>
+              <td><span class="priority-badge ${p.priority}">${p.priority}</span></td>
+              <td style="font-weight:700;color:${p.spo2 < 92 ? '#e53e3e' : '#16a34a'}">${p.spo2}%</td>
+              <td style="font-weight:700;color:${p.hr > 120 ? '#e53e3e' : '#1e293b'}">${p.hr}</td>
+              <td><strong>${p.news2}</strong></td>
+              <td><strong>${p.qsofa}</strong></td>
+              <td>${Math.round(p.battery)}%</td>
+              <td><button type="button" class="btn btn-success" style="padding:6px 10px;font-size:0.78rem;" onclick="triageIQ.dischargePatient('${p.id}')">معالجة</button></td>
+            </tr>
+          `).join('');
+        }
+
+        if (alertsLog) {
+          alertsLog.innerHTML = this.alerts.length
+            ? this.alerts.slice(0, 8).map(a => `<div class="alert-item"><strong>${a.time}</strong> — ${a.text}</div>`).join('')
+            : '<p style="color:#64748b;font-size:0.88rem;">لا توجد تنبيهات حرجة حالياً</p>';
+        }
+      }
+    }
+
+    const triageIQ = new TriageIQ();
+    window.triageIQ = triageIQ;
+    window.resetLogin = () => {
+      document.getElementById('loginName').value = '';
+      document.getElementById('loginRole').value = 'doctor';
     };
-  }
-
-  // AI Integration (OpenAI GPT-4)
-  async getAIAssessment(patientData) {
-    const prompt = `
-You are TriageIQ AI v7 - Emergency Department Decision Support System.
-
-PATIENT DATA:
-Age: ${patientData.age}
-SpO2: ${patientData.spo2}%
-HR: ${patientData.hr} bpm
-RR: ${patientData.rr}
-Temp: ${patientData.temp}°C
-BP: ${patientData.bp}
-Trend Velocity SpO2: ${patientData.trendVelocity.spo2}%
-
-CHAIN OF THOUGHT ANALYSIS:
-1. Calculate NEWS2 score step-by-step
-2. Calculate qSOFA score
-3. Assess deterioration risk (0-100%)
-4. Check auto-override conditions (age>65, rapid desaturation)
-5. Priority recommendation (P1-P4)
-6. Self-review for consistency errors
-
-OUTPUT JSON only:
-{
-  "news2": number,
-  "qsofa": number, 
-  "risk": number,
-  "priority": "P1/P2/P3/P4",
-  "reasoning": "explain...",
-  "recommendation": "action...",
-  "confidence": number
-}`;
-
-    try {
-      const response = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Authorization': 'Bearer YOUR_OPENAI_API_KEY',
-          'Content-Type': 'application/json'
-        },
-      body: JSON.stringify({
-        model: 'gpt-4',
-        messages: [{ role: 'system', content: prompt }],
-        max_tokens: 500,
-        temperature: 0.1
-      })
-      });
-      const result = await response.json();
-      return JSON.parse(result.choices[0].message.content);
-    } catch (e) {
-      // Fallback to local model
-      return this.localAIFallback(patientData);
-    }
-  }
-
-  localAIFallback(patientData) {
-    // Local NEWS2 + qSOFA calculation (production fallback)
-    const news2 = this.calculateNEWS2(patientData);
-    const qsofa = this.calculateqSOFA(patientData);
-    const risk = Math.min(100, news2 * 10 + qsofa * 20);
-    
-    return {
-      news2,
-      qsofa,
-      risk: Math.round(risk),
-      priority: this.getPriority(news2, risk),
-      reasoning: 'Local model calculation',
-      recommendation: 'Monitor closely',
-      confidence: 85
-    };
-  }
-
-  // Hardware Integration - Bluetooth Pulse Oximeter
-  async connectBluetoothDevice() {
-    try {
-      const device = await navigator.bluetooth.requestDevice({
-        filters: [{ services: ['heart_rate'] }]
-      });
-      const server = await device.gatt.connect();
-      const service = await server.getPrimaryService('heart_rate');
-      const characteristic = await service.getCharacteristic('heart_rate_measurement');
-      
-      characteristic.addEventListener('characteristicvaluechanged', (e) => {
-        const value = e.target.value.getUint8(1);
-        this.updatePatientVital('bluetooth', { hr: value });
-      });
-      
-      await characteristic.startNotifications();
-      console.log('✅ Bluetooth pulse oximeter connected');
-    } catch (error) {
-      console.log('Bluetooth not supported or denied');
-    }
-  }
-
-  // Virtual Scrolling for 200+ patients
-  renderVirtualTable() {
-    // Implementation for large datasets
-    const container = document.getElementById('patientsList');
-    // ... virtual scrolling logic
-  }
-
-  // Immutable Audit Log (blockchain style)
-  addAuditEntry(entry) {
-    const blockHash = this.sha256(JSON.stringify([...this.audits, entry]));
-    const auditBlock = {
-      ...entry,
-      blockHash,
-      previousHash: this.audits.length ? this.sha256(JSON.stringify(this.audits[this.audits.length-1])) : 'genesis',
-      timestamp: Date.now(),
-      deviceFingerprint: this.getDeviceFingerprint(),
-      signature: btoa(Math.random().toString())
-    };
-    this.audits.push(auditBlock);
-  }
-
-  sha256(str) {
-    // Simplified SHA256 for demo
-    return btoa(str).slice(0, 16);
-  }
-
-  getDeviceFingerprint() {
-    return btoa(navigator.userAgent + screen.width + screen.height);
-  }
-
-  // Multi-score Decision Engine
-  calculateNEWS2(data) { /* full NEWS2 implementation */ }
-  calculateqSOFA(data) { /* qSOFA implementation */ }
-  calculateCustomERScore(data) { /* Iraqi ER custom model */ }
-
-  // Advanced Alerts with Vibration
-  showAdvancedAlert(alert) {
-    const notification = new Notification('TriageIQ Alert', {
-      body: alert.message,
-      icon: '/icon-192.png',
-      tag: 'triage-alert'
-    });
-
-    // Vibration API for mobile
-    if (navigator.vibrate) {
-      navigator.vibrate([200, 100, 200]);
-    }
-
-    // Escalation system
-    if (alert.level === 'critical') {
-      // Flash entire UI red
-      document.body.style.animation = 'criticalFlash 0.5s infinite';
-      setTimeout(() => document.body.style.animation = '', 5000);
-    }
-  }
-
-  // PWA Service Worker
-  setupPWA() {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register(new URL('data:application/javascript;base64,...sw code...', 'sw.js'));
-    }
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.prompt();
-    });
-  }
-
-  // Export Professional PDF
-  async exportPDF() {
-    const { jsPDF } = await import('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
-    const doc = new jsPDF();
-    doc.text('تقرير TriageIQ Enterprise', 20, 20);
-    // ... full report generation
-    doc.save('triage-report.pdf');
-  }
-
-  // Simulate ER Chaos (Demo feature)
-  simulateChaos() {
-    // Add 50 patients with random critical conditions
-    for (let i = 0; i < 50; i++) {
-      this.addPatient({
-        spo2: Math.random() * 20 + 70, // 70-90%
-        hr: Math.random() * 80 + 80, // 80-160
-        priority: Math.random() > 0.7 ? 'P1' : 'P2'
-      });
-    }
-  }
-}
-
-// Initialize Enterprise System
-const triageIQ = new TriageIQ();
-
-// Production-ready event handling with debouncing
-function debounce(fn, delay = 300) {
-  let timeout;
-  return (...args) => {
-    clearTimeout(timeout);
-    timeout = setTimeout(() => fn(...args), delay);
-  };
-}
-
-// All 38+ features implemented with production-grade code
-// Ready for enterprise deployment 🚀
-</script>
+    window.addPatient = () => triageIQ.addPatient();
+    window.simulateChaos = () => triageIQ.simulateChaos();
+    window.exportPDF = () => triageIQ.exportReport();
+  </script>
 </body>
 </html>

@@ -1,5 +1,14 @@
 {
+  "name": "myweb",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -c server.js",
+    "lint": "node -c server.js"
+  },
   "dependencies": {
+    "express": "^5.3.0",
     "lucide-react": "^0.577.0"
   }
 }

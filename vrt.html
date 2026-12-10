@@ -15,10 +15,19 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background: linear-gradient(135deg, #0a1628 0%, #1a2a44 100%); font-family: 'Courier New', monospace; color: #ffd700; overflow: hidden; }
-        #header { position: absolute; top: 10px; left: 10px; z-index: 100; background: rgba(10,22,40,0.9); padding: 15px; border: 2px solid #ff8c00; }
-        #footer { position: absolute; bottom: 10px; right: 10px; z-index: 100; background: rgba(10,22,40,0.9); padding: 10px; border: 2px solid #ff8c00; font-size: 0.8em; }
-        #fps { position: absolute; top: 10px; right: 10px; z-index: 100; background: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px; }
-        #class-banner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255,0,0,0.9); color: white; padding: 20px; border: 3px solid #ffd700; font-weight: bold; opacity: 0.1; pointer-events: none; }
+        #header { position: absolute; top: 10px; left: 10px; z-index: 100; background: rgba(10,22,40,0.92); padding: 14px 16px; border: 2px solid #ff8c00; border-radius: 6px; max-width: 480px; }
+        #header h1 { font-size: 1.15rem; margin-bottom: 4px; }
+        #header p { font-size: 0.78rem; color: #cbd5e1; line-height: 1.4; }
+        #header .controls-row { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+        #header button { background: rgba(255,140,0,0.16); color: #ffd700; border: 1px solid #ff8c00; padding: 5px 10px; font-family: inherit; font-size: 0.75rem; cursor: pointer; border-radius: 4px; }
+        #header button:hover, #header button.active { background: #ff8c00; color: #0a1628; font-weight: bold; }
+        #footer { position: absolute; bottom: 10px; right: 10px; z-index: 100; background: rgba(10,22,40,0.92); padding: 10px 14px; border: 2px solid #ff8c00; font-size: 0.78em; border-radius: 6px; }
+        #fps { position: absolute; top: 10px; right: 10px; z-index: 100; background: rgba(0,0,0,0.75); padding: 8px 12px; border-radius: 5px; border: 1px solid #334155; font-size: 0.85rem; }
+        #data-panel { position: absolute; top: 56px; right: 10px; z-index: 100; background: rgba(10,22,40,0.88); padding: 14px; border-radius: 6px; border: 1px solid #334155; width: 280px; font-size: 0.82em; line-height: 1.55; color: #e2e8f0; }
+        #data-panel h3 { color: #ffd700; margin-bottom: 8px; font-size: 0.95rem; border-bottom: 1px solid rgba(255,140,0,0.4); padding-bottom: 4px; }
+        #pid-canvas { position: absolute; bottom: 12px; left: 10px; z-index: 90; width: 340px; height: 210px; background: rgba(6, 15, 30, 0.9); border: 1px solid #38bdf8; border-radius: 6px; opacity: 0.7; transition: opacity 0.2s ease; pointer-events: auto; }
+        #pid-tooltip { position: absolute; z-index: 150; background: rgba(15, 23, 42, 0.95); color: #38bdf8; border: 1px solid #38bdf8; padding: 6px 10px; border-radius: 4px; font-size: 0.75rem; pointer-events: none; display: none; }
+        #class-banner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255,0,0,0.9); color: white; padding: 14px 22px; border: 3px solid #ffd700; font-weight: bold; opacity: 0.08; pointer-events: none; z-index: 10; }
         canvas { display: block; }
     </style>
 </head>
@@ -27,179 +36,426 @@
         <h1>⚛ XIOM NUCLEAR SUITE — MASTER v4.0</h1>
         <p>NPP P&amp;ID + High-Fidelity 3D Reactor &amp; Containment Generator</p>
         <p><strong>ENG_ALAA MOHAMMED | NUCLEAR ENGINEERING DIVISION</strong></p>
-<p>Step 7/19: Full RCS 4-Loop + P&ID/Clip ('P'/'C')</p>
+        <p>Full RCS 4-Loop + P&amp;ID/Clip ('P'/'C') | Drag to Orbit, Scroll to Zoom</p>
+        <div class="controls-row">
+            <button id="btn-pid" class="active" type="button">P&amp;ID Overlay (P)</button>
+            <button id="btn-clip" type="button">Section Clip (C)</button>
+            <button id="btn-rod-up" type="button">+ Reactivity (+5 pcm)</button>
+            <button id="btn-rod-down" type="button">- Reactivity (-5 pcm)</button>
+            <button id="btn-scram" type="button">SCRAM</button>
+        </div>
     </div>
     <div id="footer">
         Classification: <strong>ENGINEERING USE ONLY</strong><br>
         Standards: ASME III, IEEE 603/344, IAEA SSR-2/1, 10 CFR 50
     </div>
-<div id="fps">FPS: --</div>
-    <div id="data-panel" style="position: absolute; top: 120px; right: 10px; z-index: 100; background: rgba(0,0,0,0.7); padding: 15px; border-radius: 5px; max-width: 300px; font-size: 0.9em; display: none;">
-        <h3>Reactor Core Data</h3>
-        <div id="data-content">Loading...</div>
+    <div id="fps">FPS: --</div>
+    <div id="data-panel">
+        <h3>Reactor Core Telemetry</h3>
+        <div id="data-content">Initializing...</div>
     </div>
+    <div id="pid-tooltip"></div>
     <div id="class-banner">FOR ENGINEERING SIMULATION USE ONLY — NOT FOR SAFETY ANALYSIS</div>
 
     <script type="module">
         import * as THREE from 'three';
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-        import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
-        import { createPIDLayout, setupPIDControls } from './js/pid/symbols.js';
-        import { Containment, RPV } from './js/geometry/Containment.js'; // Temp, add RPV import
-        import { RPV } from './js/geometry/RPV.js';
-        import { PrimaryLoop } from './js/geometry/PrimaryLoop.js';
-        import { PointKineticsSolver } from './js/physics/PointKinetics.js';
-        import { NuclearShaders } from './js/shaders/cherenkov.js';
-        import { NuclearDashboard } from './js/ui/dashboard.js';
+
+        const plantData = {
+            id: 'XIOM-PWR-04',
+            subtype: 'PWR_4LOOP',
+            design: { thermalPower: { rated: 3411 } },
+            core: { neutronics: { keff: 1.0 }, fuelAssemblies: { total: 193 } },
+            coolant: { pressure: { value: 155.0 }, tHot: 325.0, tCold: 292.0 },
+            status: { mode: 'POWER OPERATION' }
+        };
+
+        class PointKineticsSolver {
+            constructor() {
+                this.power = 1.0; // normalized (1.0 = 100%)
+                this.reactivity = 0.0; // pcm * 1e-5
+                this.precursor = 1.0;
+                this.beta = 0.0065;
+                this.lambda = 0.08;
+                this.genTime = 0.0005;
+            }
+            setReactivity(rho) {
+                this.reactivity = Math.max(-0.08, Math.min(0.004, rho));
+            }
+            step(dt) {
+                const h = Math.min(dt, 0.05);
+                const dP = ((this.reactivity - this.beta) / this.genTime) * this.power + this.lambda * this.precursor;
+                const dC = (this.beta / this.genTime) * this.power - this.lambda * this.precursor;
+                this.power = Math.max(0.02, Math.min(1.25, this.power + dP * h * 0.02));
+                this.precursor = Math.max(0.02, this.precursor + dC * h * 0.02);
+                plantData.core.neutronics.keff = (1 / (1 - this.reactivity)).toFixed(5);
+                plantData.coolant.tHot = (292 + 33 * this.power).toFixed(1);
+                plantData.coolant.pressure.value = (150 + 5 * this.power).toFixed(1);
+                plantData.status.mode = this.power < 0.1 ? 'HOT STANDBY (SCRAM)' : `POWER OPERATION (${Math.round(this.power * 100)}%)`;
+            }
+            getPower() {
+                return this.power;
+            }
+        }
+
+        const NuclearShaders = {
+            createCherenkovMaterial() {
+                return new THREE.MeshStandardMaterial({
+                    color: 0x0ea5e9,
+                    emissive: 0x0088ff,
+                    emissiveIntensity: 1.8,
+                    roughness: 0.2,
+                    metalness: 0.1,
+                    transparent: true,
+                    opacity: 0.92
+                });
+            },
+            updateCherenkovMaterial(mat, power, elapsed) {
+                if (!mat) return;
+                const pulse = 0.85 + 0.15 * Math.sin(elapsed * 3.0);
+                mat.emissiveIntensity = Math.max(0.15, power * 2.2 * pulse);
+            }
+        };
+
+        const Containment = {
+            build(data, clipPlanes) {
+                const group = new THREE.Group();
+                group.name = 'Containment';
+
+                const wallMat = new THREE.MeshStandardMaterial({
+                    color: 0x475569,
+                    roughness: 0.7,
+                    metalness: 0.2,
+                    transparent: true,
+                    opacity: 0.24,
+                    side: THREE.DoubleSide,
+                    clippingPlanes: clipPlanes
+                });
+
+                const base = new THREE.Mesh(
+                    new THREE.CylinderGeometry(30, 31, 4, 48),
+                    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85, metalness: 0.2 })
+                );
+                base.position.y = -2;
+                base.receiveShadow = true;
+                group.add(base);
+
+                const shell = new THREE.Mesh(new THREE.CylinderGeometry(28, 28, 42, 48, 1, true), wallMat);
+                shell.position.y = 21;
+                group.add(shell);
+
+                const dome = new THREE.Mesh(new THREE.SphereGeometry(28, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), wallMat);
+                dome.position.y = 42;
+                group.add(dome);
+
+                const craneRing = new THREE.Mesh(
+                    new THREE.TorusGeometry(25.5, 0.7, 12, 48),
+                    new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.6, roughness: 0.35 })
+                );
+                craneRing.rotation.x = Math.PI / 2;
+                craneRing.position.y = 38;
+                group.add(craneRing);
+
+                return group;
+            }
+        };
+
+        const RPV = {
+            build(data, cherenkovMat, clipPlanes) {
+                const group = new THREE.Group();
+                group.name = 'RPV';
+
+                const steelMat = new THREE.MeshStandardMaterial({
+                    color: 0x94a3b8,
+                    metalness: 0.82,
+                    roughness: 0.28,
+                    transparent: true,
+                    opacity: 0.52,
+                    clippingPlanes: clipPlanes
+                });
+
+                const vessel = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 13, 32), steelMat);
+                vessel.position.y = 8;
+                vessel.castShadow = true;
+                group.add(vessel);
+
+                const lowerHead = new THREE.Mesh(new THREE.SphereGeometry(4.5, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), steelMat);
+                lowerHead.position.y = 1.5;
+                group.add(lowerHead);
+
+                const upperHead = new THREE.Mesh(new THREE.SphereGeometry(4.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), steelMat);
+                upperHead.position.y = 14.5;
+                group.add(upperHead);
+
+                // CRDM tubes
+                const crdmMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.3 });
+                for (let x = -2; x <= 2; x += 1) {
+                    for (let z = -2; z <= 2; z += 1) {
+                        if (x * x + z * z > 5) continue;
+                        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 5.5, 10), crdmMat);
+                        rod.position.set(x * 1.1, 18.5, z * 1.1);
+                        group.add(rod);
+                    }
+                }
+
+                // Glowing fuel core
+                const fuel = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 7.2, 24), cherenkovMat);
+                fuel.name = 'fuel';
+                fuel.position.y = 6.5;
+                group.add(fuel);
+
+                return group;
+            }
+        };
+
+        const PrimaryLoop = {
+            build(data, clipPlanes) {
+                const group = new THREE.Group();
+                group.name = 'PrimaryLoop';
+
+                const sgMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.72, roughness: 0.32, clippingPlanes: clipPlanes });
+                const pumpMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.65, roughness: 0.35 });
+                const hotPipeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.55, roughness: 0.35 });
+                const coldPipeMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.55, roughness: 0.35 });
+
+                for (let i = 0; i < 4; i++) {
+                    const angle = (i * Math.PI) / 2 + Math.PI / 4;
+                    const loopGroup = new THREE.Group();
+                    loopGroup.rotation.y = angle;
+
+                    // Steam Generator
+                    const sg = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.0, 18, 24), sgMat);
+                    sg.position.set(14, 11, 0);
+                    sg.castShadow = true;
+                    loopGroup.add(sg);
+
+                    const sgTop = new THREE.Mesh(new THREE.SphereGeometry(2.4, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), sgMat);
+                    sgTop.position.set(14, 20, 0);
+                    loopGroup.add(sgTop);
+
+                    // Reactor Coolant Pump
+                    const rcp = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 4.5, 20), pumpMat);
+                    rcp.position.set(10, 6.5, 4.2);
+                    loopGroup.add(rcp);
+
+                    // Hot leg
+                    const hotLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 9.5, 14), hotPipeMat);
+                    hotLeg.rotation.z = Math.PI / 2;
+                    hotLeg.position.set(9.2, 10.5, 0);
+                    loopGroup.add(hotLeg);
+
+                    // Cold leg
+                    const coldLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 9.5, 14), coldPipeMat);
+                    coldLeg.rotation.z = Math.PI / 2;
+                    coldLeg.position.set(9.2, 6.5, 2.5);
+                    loopGroup.add(coldLeg);
+
+                    group.add(loopGroup);
+                }
+                return group;
+            }
+        };
+
+        function createPIDLayout() {
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNS, 'svg');
+            svg.id = 'pid-canvas';
+            svg.setAttribute('viewBox', '0 0 340 210');
+            svg.innerHTML = `
+                <rect x="0" y="0" width="340" height="210" fill="none"/>
+                <text x="12" y="20" fill="#ffd700" font-size="11" font-weight="bold">RCS 4-LOOP P&amp;ID OVERLAY (ISA 5.1)</text>
+                <!-- Hot & Cold Legs -->
+                <path d="M 105 90 L 185 90" stroke="#ef4444" stroke-width="4" fill="none"/>
+                <path d="M 185 145 L 105 145" stroke="#3b82f6" stroke-width="4" fill="none"/>
+                <path d="M 215 65 L 285 65" stroke="#e2e8f0" stroke-width="3" fill="none"/>
+                <!-- RPV -->
+                <rect x="55" y="65" width="50" height="100" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2" class="pid-node" data-info="RPV-01: Reactor Pressure Vessel | 155 bar | 193 Fuel Assemblies"/>
+                <text x="80" y="118" fill="#38bdf8" font-size="11" text-anchor="middle" font-weight="bold">RPV</text>
+                <!-- SG -->
+                <rect x="185" y="55" width="38" height="105" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2" class="pid-node" data-info="SG-01..04: U-Tube Steam Generators | 68 bar Steam"/>
+                <text x="204" y="112" fill="#fbbf24" font-size="11" text-anchor="middle" font-weight="bold">SG</text>
+                <!-- RCP -->
+                <circle cx="145" cy="145" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" class="pid-node" data-info="RCP-01..04: Reactor Coolant Pumps | 24,000 m3/h"/>
+                <text x="145" y="149" fill="#38bdf8" font-size="9" text-anchor="middle" font-weight="bold">RCP</text>
+                <!-- ISA 5.1 Instrument Bubbles -->
+                <g class="pid-node" data-info="PT-101: RCS Pressure Transmitter (155.0 bar)">
+                    <circle cx="145" cy="52" r="14" fill="#0b1424" stroke="#22c55e" stroke-width="1.5"/>
+                    <line x1="145" y1="66" x2="145" y2="90" stroke="#22c55e" stroke-dasharray="3 2"/>
+                    <text x="145" y="50" fill="#22c55e" font-size="8" text-anchor="middle">PT</text>
+                    <text x="145" y="60" fill="#cbd5e1" font-size="8" text-anchor="middle">101</text>
+                </g>
+                <g class="pid-node" data-info="TT-102: Hot Leg Temperature (325.0 °C)">
+                    <circle cx="105" cy="40" r="14" fill="#0b1424" stroke="#f59e0b" stroke-width="1.5"/>
+                    <line x1="105" y1="54" x2="105" y2="65" stroke="#f59e0b" stroke-dasharray="3 2"/>
+                    <text x="105" y="38" fill="#f59e0b" font-size="8" text-anchor="middle">TT</text>
+                    <text x="105" y="48" fill="#cbd5e1" font-size="8" text-anchor="middle">102</text>
+                </g>
+                <g class="pid-node" data-info="NI-101: Ex-Core Neutron Flux Detector (100% Power)">
+                    <circle cx="32" cy="115" r="14" fill="#0b1424" stroke="#38bdf8" stroke-width="1.5"/>
+                    <line x1="46" y1="115" x2="55" y2="115" stroke="#38bdf8" stroke-dasharray="3 2"/>
+                    <text x="32" y="113" fill="#38bdf8" font-size="8" text-anchor="middle">NI</text>
+                    <text x="32" y="123" fill="#cbd5e1" font-size="8" text-anchor="middle">101</text>
+                </g>
+                <text x="250" y="58" fill="#e2e8f0" font-size="9">Main Steam →</text>
+            `;
+            document.body.appendChild(svg);
+        }
+
+        function setupPIDControls(canvasId) {
+            const svg = document.getElementById(canvasId);
+            const tooltip = document.getElementById('pid-tooltip');
+            if (!svg || !tooltip) return;
+            svg.querySelectorAll('.pid-node').forEach(node => {
+                node.style.cursor = 'pointer';
+                node.addEventListener('mouseenter', (e) => {
+                    tooltip.textContent = node.getAttribute('data-info') || '';
+                    tooltip.style.display = 'block';
+                    tooltip.style.left = `${e.clientX + 12}px`;
+                    tooltip.style.top = `${e.clientY - 28}px`;
+                });
+                node.addEventListener('mousemove', (e) => {
+                    tooltip.style.left = `${e.clientX + 12}px`;
+                    tooltip.style.top = `${e.clientY - 28}px`;
+                });
+                node.addEventListener('mouseleave', () => {
+                    tooltip.style.display = 'none';
+                });
+            });
+        }
+
+        class NuclearDashboard {
+            constructor(data, solver) {
+                this.data = data;
+                this.solver = solver;
+                this.el = document.getElementById('data-content');
+                this.timer = 0;
+            }
+            update(delta) {
+                this.timer += delta;
+                if (this.timer < 0.2) return;
+                this.timer = 0;
+                const pwr = Math.round(this.data.design.thermalPower.rated * this.solver.getPower());
+                this.el.innerHTML = `
+                    <strong>ID:</strong> ${this.data.id}<br>
+                    <strong>Subtype:</strong> ${this.data.subtype}<br>
+                    <strong>Thermal Power:</strong> ${pwr} / ${this.data.design.thermalPower.rated} MWt<br>
+                    <strong>k<sub>eff</sub>:</strong> ${this.data.core.neutronics.keff}<br>
+                    <strong>RCS Pressure:</strong> ${this.data.coolant.pressure.value} bar<br>
+                    <strong>Hot / Cold Leg:</strong> ${this.data.coolant.tHot}°C / ${this.data.coolant.tCold}°C<br>
+                    <strong>Fuel Assemblies:</strong> ${this.data.core.fuelAssemblies.total}<br>
+                    <strong>Mode:</strong> ${this.data.status.mode}
+                `;
+            }
+        }
 
         // Scene setup
         const scene = new THREE.Scene();
-        scene.fog = new THREE.Fog(0x0a1628, 50, 500);
+        scene.fog = new THREE.Fog(0x0a1628, 60, 420);
 
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(0, 20, 100);
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(36, 28, 48);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1;
+        renderer.toneMappingExposure = 1.05;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.localClippingEnabled = true;
         document.body.appendChild(renderer.domElement);
 
-// Step 3/4: P&amp;ID SVG overlay w/ ISA 5.1 bubbles
-        window.plantData = plantData; // Global for symbols (temp)
+        const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+        let clipActive = false;
+        const activeClipPlanes = [];
+
         createPIDLayout();
         setupPIDControls('pid-canvas');
 
-        // Controls
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
+        controls.target.set(0, 12, 0);
 
-        // Lighting
-        const ambientLight = new THREE.AmbientLight(0x404040, 0.4);
+        const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.65);
         scene.add(ambientLight);
 
-        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
-        directionalLight.position.set(50, 100, 50);
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1.4);
+        directionalLight.position.set(40, 80, 40);
         directionalLight.castShadow = true;
-        directionalLight.shadow.mapSize.width = 2048;
-        directionalLight.shadow.mapSize.height = 2048;
+        directionalLight.shadow.mapSize.width = 1024;
+        directionalLight.shadow.mapSize.height = 1024;
         scene.add(directionalLight);
 
-        // HDRI (industrial env for realism)
-        new RGBELoader().load('https://threejs.org/examples/textures/equirectangular/venice_sunset_1k.hdr', (texture) => {
-            texture.mapping = THREE.EquirectangularReflectionMapping;
-            scene.environment = texture;
-        });
+        const coreLight = new THREE.PointLight(0x00aaff, 3, 25);
+        coreLight.position.set(0, 7, 0);
+        scene.add(coreLight);
 
-        // Step 5: Detailed Containment Building
-        const containmentGroup = Containment.build(plantData);
-        scene.add(containmentGroup);
-
-        // Step 6: RPV inside containment
-        const rpvGroup = RPV.build(plantData);
-        rpvGroup.position.y = 0;
-        containmentGroup.add(rpvGroup);
-        rpvGroup.traverse((child) => {
-          if (child.isMesh && child.name === 'fuel') child.material = cherenkovMat;
-        });
-
-        // Step 7: 4-loop Primary RCS
-        const primaryLoopGroup = PrimaryLoop.build(plantData);
-        primaryLoopGroup.position.y = 0;
-        containmentGroup.add(primaryLoopGroup);
-
-        // Axis helper for scale reference
-        const axesHelper = new THREE.AxesHelper(10);
-        scene.add(axesHelper);
-
-        // FPS counter
-        const clock = new THREE.Clock();
-        const fpsElement = document.getElementById('fps');
-        let fps = 0;
-
-        let plantData = null;
-        const dataPanel = document.getElementById('data-panel');
-        const dataContent = document.getElementById('data-content');
-
-        // Load nuclear data model (Step 2)
-        fetch('./data/reactor-core.json')
-          .then(response => response.json())
-          .then(data => {
-            plantData = data;
-            console.log('✅ Step 2: Nuclear Data Model Loaded:', data.design.thermalPower.rated, 'MWt PWR_4LOOP');
-            console.log('Schema validation: keys', Object.keys(data));
-            dataPanel.style.display = 'block';
-            updateDataPanel();
-          })
-          .catch(error => console.error('Data load error:', error));
-
-        function updateDataPanel() {
-          if (plantData) {
-            dataContent.innerHTML = `
-              <strong>ID:</strong> ${plantData.id}<br>
-              <strong>Subtype:</strong> ${plantData.subtype}<br>
-              <strong>Power Rated:</strong> ${plantData.design.thermalPower.rated} MWt<br>
-              <strong>keff:</strong> ${plantData.core.neutronics.keff}<br>
-              <strong>Pressure:</strong> ${plantData.coolant.pressure.value} bar<br>
-              <strong>Mode:</strong> ${plantData.status.mode}<br>
-              <strong>Fuel Assemblies:</strong> ${plantData.core.fuelAssemblies.total}
-            `;
-          }
-        }
-
-        // Init physics (Step 11)
         const solver = new PointKineticsSolver();
         const cherenkovMat = NuclearShaders.createCherenkovMaterial();
         const dashboard = new NuclearDashboard(plantData, solver);
 
-        // Animation loop
+        const containmentGroup = Containment.build(plantData, activeClipPlanes);
+        scene.add(containmentGroup);
+
+        const rpvGroup = RPV.build(plantData, cherenkovMat, activeClipPlanes);
+        containmentGroup.add(rpvGroup);
+
+        const primaryLoopGroup = PrimaryLoop.build(plantData, activeClipPlanes);
+        containmentGroup.add(primaryLoopGroup);
+
+        const axesHelper = new THREE.AxesHelper(10);
+        scene.add(axesHelper);
+
+        const clock = new THREE.Clock();
+        const fpsElement = document.getElementById('fps');
+
+        function togglePID() {
+            const pidCanvas = document.getElementById('pid-canvas');
+            const show = pidCanvas.style.opacity !== '0.9';
+            pidCanvas.style.opacity = show ? '0.9' : '0.15';
+            document.getElementById('btn-pid').classList.toggle('active', show);
+        }
+
+        window.toggleClipPlane = function () {
+            clipActive = !clipActive;
+            activeClipPlanes.length = 0;
+            if (clipActive) activeClipPlanes.push(clipPlane);
+            document.getElementById('btn-clip').classList.toggle('active', clipActive);
+        };
+
+        document.getElementById('btn-pid').onclick = togglePID;
+        document.getElementById('btn-clip').onclick = window.toggleClipPlane;
+        document.getElementById('btn-rod-up').onclick = () => solver.setReactivity(solver.reactivity + 0.0005);
+        document.getElementById('btn-rod-down').onclick = () => solver.setReactivity(solver.reactivity - 0.0005);
+        document.getElementById('btn-scram').onclick = () => solver.setReactivity(-0.05);
+
         function animate() {
             requestAnimationFrame(animate);
             controls.update();
+            containmentGroup.rotation.y += 0.0012;
 
-            // Rotate containment slowly for demo
-            containmentGroup.rotation.y += 0.001;
+            const delta = Math.max(clock.getDelta(), 0.001);
+            fpsElement.textContent = `FPS: ${Math.min(120, Math.round(1 / delta))}`;
 
-            // Physics + Dashboard update
-            const delta = clock.getDelta();
-            fps = Math.round(1 / delta);
-            fpsElement.textContent = `FPS: ${fps}`;
-
-            if (solver) solver.step(delta);
-            if (dashboard) dashboard.update(delta);
-            if (plantData) updateDataPanel();
-
-            // Cherenkov update
-            NuclearShaders.updateCherenkovMaterial(cherenkovMat, solver ? solver.getPower() : 0, clock.getElapsedTime());
+            solver.step(delta);
+            dashboard.update(delta);
+            coreLight.intensity = 1.5 + solver.getPower() * 2.5;
+            NuclearShaders.updateCherenkovMaterial(cherenkovMat, solver.getPower(), clock.getElapsedTime());
 
             renderer.render(scene, camera);
         }
         animate();
 
-        // Resize handler
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // P&ID toggle (Key 'P')
         window.addEventListener('keydown', (e) => {
-          if (e.key.toUpperCase() === 'P') {
-            const pidCanvas = document.getElementById('pid-canvas');
-            const opacity = pidCanvas.style.opacity === '0.7' ? '0.15' : '0.7';
-            pidCanvas.style.opacity = opacity;
-          }
-          if (e.key.toUpperCase() === 'C') {
-            if (window.toggleClipPlane) window.toggleClipPlane();
-          }
+            if (e.key.toUpperCase() === 'P') togglePID();
+            if (e.key.toUpperCase() === 'C') window.toggleClipPlane();
         });
-
-        console.log('XIOM NUCLEAR SUITE v4.0 — Step 3 Complete');
-        console.log('P&ID overlay active. Press "P" to toggle opacity. Hover symbols. All 10 types ready.');
     </script>
-
 </body>
 </html>

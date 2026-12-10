@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Physics &amp; Mechanics Simulator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #070d19; color: #e6eef8; min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 14px 24px; background: #0b1424; border-bottom: 1px solid #223759; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.1rem; color: #83cfff; }
+    .tabs { display: flex; gap: 8px; }
+    .tab { padding: 7px 14px; border-radius: 8px; border: 1px solid #223759; background: #122038; color: #9fb3c8; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .tab.active { background: #00a8e8; color: #00344b; border-color: #00a8e8; }
+    main { flex: 1; display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 16px 24px; max-width: 1400px; width: 100%; margin: 0 auto; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .panel { background: #0e192d; border: 1px solid #223759; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    label { display: flex; justify-content: space-between; font-size: 0.85rem; color: #9fb3c8; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: #00a8e8; }
+    .readout { background: #060b15; border: 1px solid #223759; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 0.85rem; line-height: 1.65; color: #ffb873; }
+    .actions { display: flex; gap: 8px; }
+    .btn { flex: 1; padding: 9px 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; background: #f59e0b; color: #1e1b18; }
+    .btn.sec { background: #182946; color: #e6eef8; border: 1px solid #4b6584; }
+    canvas { width: 100%; height: 100%; min-height: 440px; background: #060b15; border: 1px solid #223759; border-radius: 12px; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ Engineering Physics &amp; Mechanics Lab</h1>
+    <div class="tabs">
+      <button type="button" class="tab active" onclick="setMode('projectile', this)">Projectile Kinematics</button>
+      <button type="button" class="tab" onclick="setMode('pendulum', this)">Harmonic Pendulum</button>
+      <button type="button" class="tab" onclick="setMode('spring', this)">Damped Oscillator</button>
+    </div>
+  </header>
+  <main>
+    <aside class="panel">
+      <div>
+        <label><span>Initial Velocity / Amplitude</span><strong id="v1">35</strong></label>
+        <input id="p1" type="range" min="10" max="80" value="35" oninput="updateParams()" />
+      </div>
+      <div>
+        <label><span>Launch Angle / Length / Stiffness</span><strong id="v2">45</strong></label>
+        <input id="p2" type="range" min="10" max="85" value="45" oninput="updateParams()" />
+      </div>
+      <div>
+        <label><span>Gravity / Damping Factor</span><strong id="v3">9.8</strong></label>
+        <input id="p3" type="range" min="1" max="25" step="0.1" value="9.8" oninput="updateParams()" />
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" onclick="resetSim()">Reset / Launch</button>
+        <button type="button" class="btn sec" onclick="togglePause()">Pause / Resume</button>
+      </div>
+      <div id="readout" class="readout">Ready</div>
+    </aside>
+    <canvas id="simCanvas" width="900" height="520"></canvas>
+  </main>
+  <script>
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    let mode = 'projectile';
+    let paused = false;
+    let t = 0;
+    let trail = [];
+
+    function updateParams() {
+      document.getElementById('v1').textContent = document.getElementById('p1').value;
+      document.getElementById('v2').textContent = document.getElementById('p2').value;
+      document.getElementById('v3').textContent = document.getElementById('p3').value;
+    }
+
+    function setMode(m, btn) {
+      mode = m;
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      resetSim();
+    }
+
+    function resetSim() { t = 0; trail = []; paused = false; }
+    function togglePause() { paused = !paused; }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(34,55,89,0.45)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+      for (let y = 0; y < canvas.height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+    }
+
+    function step() {
+      if (!paused) t += 0.025;
+      drawGrid();
+      const v0 = parseFloat(document.getElementById('p1').value);
+      const a = parseFloat(document.getElementById('p2').value);
+      const g = parseFloat(document.getElementById('p3').value);
+      const readout = document.getElementById('readout');
+
+      if (mode === 'projectile') {
+        const rad = a * Math.PI / 180;
+        const vx = v0 * Math.cos(rad);
+        const vy0 = v0 * Math.sin(rad);
+        const tFlight = (2 * vy0) / g;
+        const tCur = Math.min(t, tFlight);
+        const x = vx * tCur;
+        const y = vy0 * tCur - 0.5 * g * tCur * tCur;
+        const maxRange = (v0 * v0 * Math.sin(2 * rad)) / g;
+        const maxHeight = (vy0 * vy0) / (2 * g);
+        const scale = Math.min(6, 760 / Math.max(40, maxRange));
+        const px = 60 + x * scale;
+        const py = canvas.height - 60 - y * scale;
+        if (!paused && t <= tFlight + 0.03) trail.push({ x: px, y: py });
+
+        ctx.strokeStyle = '#334155';
+        ctx.beginPath(); ctx.moveTo(40, canvas.height - 60); ctx.lineTo(canvas.width - 40, canvas.height - 60); ctx.stroke();
+
+        ctx.strokeStyle = '#00a8e8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        trail.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y));
+        ctx.stroke();
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+
+        readout.innerHTML = `Mode: Projectile Motion<br>Time: ${tCur.toFixed(2)} / ${tFlight.toFixed(2)} s<br>Range: ${maxRange.toFixed(1)} m<br>Max Height: ${maxHeight.toFixed(1)} m<br>Instant (x,y): (${x.toFixed(1)}, ${Math.max(0, y).toFixed(1)}) m`;
+      } else if (mode === 'pendulum') {
+        const L = 120 + a * 2.4;
+        const theta0 = (v0 / 80) * (Math.PI / 3);
+        const omega = Math.sqrt(g / (L / 100));
+        const theta = theta0 * Math.cos(omega * t);
+        const ox = canvas.width / 2, oy = 70;
+        const bx = ox + L * Math.sin(theta), by = oy + L * Math.cos(theta);
+
+        ctx.strokeStyle = '#83cfff'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.arc(bx, by, 18, 0, Math.PI * 2); ctx.fill();
+
+        const period = (2 * Math.PI) / omega;
+        readout.innerHTML = `Mode: Simple Pendulum<br>Angle: ${(theta * 180 / Math.PI).toFixed(1)}°<br>Angular Freq: ${omega.toFixed(2)} rad/s<br>Period (T): ${period.toFixed(2)} s`;
+      } else {
+        const amp = v0 * 2.2;
+        const k = a * 0.15;
+        const zeta = g / 50;
+        const x = amp * Math.exp(-zeta * t) * Math.cos(Math.sqrt(k) * t);
+        const cy = canvas.height / 2;
+        const mx = canvas.width / 2 + x;
+
+        ctx.strokeStyle = '#83cfff'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(80, cy);
+        for (let i = 1; i <= 14; i++) {
+          const sx = 80 + ((mx - 80) * i) / 15;
+          const sy = cy + (i % 2 === 0 ? -18 : 18);
+          ctx.lineTo(sx, sy);
+        }
+        ctx.lineTo(mx, cy); ctx.stroke();
+
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(mx - 22, cy - 22, 44, 44);
+        readout.innerHTML = `Mode: Damped Harmonic Oscillator<br>Displacement: ${(x / 10).toFixed(2)} cm<br>Damping Ratio (ζ): ${zeta.toFixed(2)}<br>Natural ω: ${Math.sqrt(k).toFixed(2)} rad/s`;
+      }
+      requestAnimationFrame(step);
+    }
+    updateParams();
+    requestAnimationFrame(step);
+  </script>
+</body>
+</html>

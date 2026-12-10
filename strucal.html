@@ -1149,6 +1149,11 @@ function generateMesh(){
   addConsole('','Mesh generated — '+document.getElementById('mesh-node-cnt').textContent+' nodes','ok');
   state.meshGenerated=true;
 }
+function meshChanged(){
+  if(typeof rebuildModel === 'function') rebuildModel();
+  addConsole('','Mesh settings updated','info');
+  notify('Mesh settings updated');
+}
 function addLoad(){ notify('Click on the model to place a load'); }
 function clearModel(){
   if(vBuf){gl.deleteBuffer(vBuf);gl.deleteBuffer(nBuf);gl.deleteBuffer(sBuf);gl.deleteBuffer(iBuf);}

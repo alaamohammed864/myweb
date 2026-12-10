@@ -3038,4 +3038,83 @@ What would you like to do?`
         });
 
         // Close dropdown on outside click
-        document.onclick =
+        document.onclick = e => {
+            if (!e.target.closest('#addObjBtn') && !e.target.closest('#addDropdown')) {
+                $('addDropdown').classList.remove('open');
+            }
+        };
+
+        // Top bar controls
+        if ($('undoBtn')) $('undoBtn').onclick = undo;
+        if ($('redoBtn')) $('redoBtn').onclick = redo;
+        if ($('analyzeBtn')) $('analyzeBtn').onclick = runAnalysis;
+        if ($('measureBtn')) $('measureBtn').onclick = () => showToast('Measure tool ready — select an object to inspect dimensions', 'info');
+        if ($('exportBtn')) $('exportBtn').onclick = exportSTL;
+
+        // CAM panel
+        if ($('camToggleBtn')) $('camToggleBtn').onclick = () => $('camPanel').classList.toggle('open');
+        if ($('camCloseBtn')) $('camCloseBtn').onclick = () => $('camPanel').classList.remove('open');
+        document.querySelectorAll('.cam-mode-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.cam-mode-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                S.camMode = btn.dataset.mode;
+                $('printParams').style.display = S.camMode === 'print' ? 'grid' : 'none';
+                $('cncParams').style.display = S.camMode === 'cnc' ? 'grid' : 'none';
+            };
+        });
+        if ($('generateCAMBtn')) $('generateCAMBtn').onclick = generateCAM;
+        if ($('previewCAMBtn')) $('previewCAMBtn').onclick = showPreview;
+        if ($('exportGcodeBtn')) $('exportGcodeBtn').onclick = exportGcode;
+        if ($('previewPlayBtn')) $('previewPlayBtn').onclick = () => showPreview();
+        if ($('previewStopBtn')) $('previewStopBtn').onclick = stopPreview;
+
+        // History panel
+        if ($('historyToggleBtn')) $('historyToggleBtn').onclick = () => $('historyPanel').classList.toggle('open');
+        if ($('historyCloseBtn')) $('historyCloseBtn').onclick = () => $('historyPanel').classList.remove('open');
+
+        // Help modal
+        if ($('helpBtn')) $('helpBtn').onclick = () => $('helpModal').classList.add('open');
+        if ($('helpCloseBtn')) $('helpCloseBtn').onclick = () => $('helpModal').classList.remove('open');
+        if ($('helpModal')) $('helpModal').onclick = e => { if (e.target === $('helpModal')) $('helpModal').classList.remove('open'); };
+
+        // AI & voice input
+        if ($('voiceBtn')) $('voiceBtn').onclick = startVoice;
+        if ($('sendBtn')) $('sendBtn').onclick = () => {
+            const msg = $('aiInput').value.trim();
+            if (msg) {
+                AI.send(msg);
+                $('aiInput').value = '';
+                if ($('charCount')) $('charCount').textContent = '0/2000';
+            }
+        };
+        if ($('aiInput')) {
+            $('aiInput').oninput = () => {
+                if ($('charCount')) $('charCount').textContent = `${$('aiInput').value.length}/2000`;
+            };
+            $('aiInput').onkeydown = e => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    if ($('sendBtn')) $('sendBtn').click();
+                }
+            };
+        }
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+            btn.onclick = () => AI.send(btn.dataset.prompt);
+        });
+    }
+
+    function init() {
+        initScene();
+        initEvents();
+        if ($('statusText')) $('statusText').textContent = 'Ready ✅';
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+    </script>
+</body>
+</html>
